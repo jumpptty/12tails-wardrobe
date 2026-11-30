@@ -4173,3 +4173,17 @@ extracted before them), so the six classes showed 10 TTO faces, the other six 20
   problems; wardrobe_dist_check errors [], wardrobe_faces_check on the dist 13 ok. From an empty folder with the Worker
   script: 122 files uploaded. Live: wardrobe_faces_check --url the live site 13 ok (every class 43 faces, TTO 23-42 all
   marked and loaded, face 42 worn), no page errors.
+
+## 2026-11-30 (office), art for the Bible's new-faces pop-up
+
+User: "coordinate with 12tails workspace to add a pop-up (TTO exclusive) notifying about the addition of new faces, use
+Monkey face 35 as the highlight!". The pop-up is the Bible's (a server "tto" news in its NEWS_ITEMS, built by the
+12tails session); the wardrobe made its picture. New `pipeline/wardrobe_news_art.py`: the page itself renders one hero
+wearing one face (the face picker's tile clicked, wardrobe.show's idle pose at yaw 15, every bit of UI and the backdrop
+hidden, the canvas shot at 2x with no background) -> `<out>/<cls>_face<n>_full.png` (the whole hero) and
+`<cls>_face<n>_head.png` (the top 30 %: hair, face, collar; 0.31+ catches the Monkey's raised right hand). Monkey face
+35 (a photo-style grinning monkey face): full 1206x1995, head 429x566, both transparent, handed to the 12tails session
+from C:\tmp\news_art\ (art, not wardrobe data: nothing under wardrobe/ changes).
+- Used by the Bible's news `tto-faces-2026-11-30` (12tails `c426639f` on branch popups-wip, not live yet), as
+  `TOOL_ART.NewsTtoFaceMonkey35` (the head PNG as a 16.6 KB WebP). Its copy describes the live site: every class +10
+  TTO faces (33-42) online (user: "the live copy is +10 faces for all classes").
