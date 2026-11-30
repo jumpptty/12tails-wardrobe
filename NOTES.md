@@ -4184,6 +4184,6 @@ hidden, the canvas shot at 2x with no background) -> `<out>/<cls>_face<n>_full.p
 `<cls>_face<n>_head.png` (the top 30 %: hair, face, collar; 0.31+ catches the Monkey's raised right hand). Monkey face
 35 (a photo-style grinning monkey face): full 1206x1995, head 429x566, both transparent, handed to the 12tails session
 from C:\tmp\news_art\ (art, not wardrobe data: nothing under wardrobe/ changes).
-- Used by the Bible's news `tto-faces-2026-11-30` (12tails `c426639f` on branch popups-wip, not live yet), as
+- Used by the Bible's news `tto-faces-2026-11-30` (12tails `c426639f`, live since 2026-11-30 with the merge `69021661` into skill-cooldown-lookup), as
   `TOOL_ART.NewsTtoFaceMonkey35` (the head PNG as a 16.6 KB WebP). Its copy describes the live site: every class +10
   TTO faces (33-42) online (user: "the live copy is +10 faces for all classes").
