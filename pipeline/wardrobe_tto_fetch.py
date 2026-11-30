@@ -16,7 +16,10 @@ import subprocess
 import sys
 import tempfile
 
-TOOLS = r"D:\12tails\DecompiledSource_TTO_2026-11-14\tools"
+# the Bible's tools on either PC (home D:\12tails has 2026-11-14, the office Desktop\12tails 2026-11-18 / -23)
+TOOLS = next((t for b in (r"D:\12tails", r"C:\Users\Jump\Desktop\12tails")
+              for t in (os.path.join(b, f"DecompiledSource_TTO_{d}", "tools") for d in ("2026-11-14", "2026-11-18", "2026-11-23"))
+              if os.path.isfile(os.path.join(t, "bundle_decrypt.js"))), r"D:\12tails\DecompiledSource_TTO_2026-11-14\tools")
 CLIENT_AA = os.path.join(os.environ.get("LOCALAPPDATA", ""), "TailsTopia", "game", "TailsTopia",
                          "TailsTopiaOnline_Data", "StreamingAssets", "aa")
 

@@ -1,5 +1,5 @@
 {
- "_about": "TTO items released for the public wardrobe (read by pipeline/wardrobe_publish.py). Made 2026-11-09 from the user's rules: every class's Halloween outfit, weapon(s) and hat; Bat Dream Band V and Dream Wand V; the Clap and Wai emotes; every TTO skill motion the Bible documents (not Buiten Offering's sanctumRaise, not Cat shikifujin); the TTO faces already online, no more; no Quotation Flag; every shared item except Aura Bloodmoon, Aura Undead Queen, Champion Wing, Moonlight Rabbit, Pumpkon Headband, Shade Wing (not released yet, user 2026-11-19), White Wing, Witchy Wing.",
+ "_about": "TTO items released for the public wardrobe (read by pipeline/wardrobe_publish.py). Made 2026-11-09 from the user's rules: every class's Halloween outfit, weapon(s) and hat; Bat Dream Band V and Dream Wand V; the Clap and Wai emotes; every TTO skill motion the Bible documents (not Buiten Offering's sanctumRaise, not Cat shikifujin); every TTO face, 23-42 per class (user 2026-11-30: \"each classes should have a total of 20 TTO exclusive faces, and deployed\"); no Quotation Flag; every shared item except Aura Bloodmoon, Aura Undead Queen, Champion Wing, Moonlight Rabbit, Pumpkon Headband, Shade Wing (not released yet, user 2026-11-19), White Wing, Witchy Wing.",
  "bat": {
   "outfits": [
    "halloween"
@@ -14,7 +14,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "clap",
@@ -44,7 +54,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "clap",
@@ -74,7 +94,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "anchorYank",
@@ -106,7 +136,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "apexHunt",
@@ -139,7 +179,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "barrelRailgun1",
@@ -172,7 +222,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "buitenBastion",
@@ -203,7 +263,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "clap",
@@ -235,7 +305,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "clap",
@@ -265,7 +345,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "bountyHunt",
@@ -295,7 +385,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "clap",
@@ -325,7 +425,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "clap",
@@ -354,7 +464,17 @@
    29,
    30,
    31,
-   32
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
   ],
   "clips": [
    "bladeSurge",

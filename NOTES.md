@@ -174,7 +174,8 @@ copy of that folder).
   a TTO pet listed in `tto_released.json` (`{"all": {"pets": [...]}}`, the pets section of `tto_picker.html`) goes online
   preview only, its JSON plain and its textures scrambled, as TTO props. `pets/index.json` is always published (kept rows only).
 - **Content rule (user):** "BB 3D models only". From TTO only face paints: all of them for Bison, Chameleon, Mole,
-  Monkey, Penguin, Whale (released), the first half by number for the other six (`TTO_FACES_ALL_RELEASED`). ToT's local
+  Monkey, Penguin, Whale (released), the first half by number for the other six (`TTO_FACES_ALL_RELEASED`; since
+  2026-11-30 tto_released.json lists all 20 TTO faces, 23-42, of every class). ToT's local
   student outfits never go online. `pipeline/wardrobe_publish.py` enforces it: it keeps only items whose meshes / clips /
   props equal BB's client (the files were extracted through TTO's bundles), re-takes every picture from the BB rip, proves
   the upscaled Recolor Drug icons (`wardrobe/ui/recolor1-5.webp`) against BB's `field/rsc1-5.png`, drops everything else
@@ -4143,3 +4144,25 @@ for all 12 classes (no all-TTO set unmarked, no mixed set marked): pass; `wardro
   3031628; published from its archive with this folder's data (data-c3a790c0b3 unchanged, the page +476 bytes, check no
   problems; wardrobe_dist_check errors []); 1 file uploaded. Live: the Bat's, Rabbit's and Sheep's set pickers mark
   Halloween only (the Goddess sets are not released online), no errors.
+
+## 2026-11-30 (office), TTO 2026-11-30: every class's 20 TTO faces
+
+User: "new TTO version is in, please update the face paint5 that has been added to the game", then "by the end of this
+one, each classes should have a total of 20 TTO exclusive faces, and deployed". The office's TTO install was patched
+2026-11-30 (816 bundles). Its catalog vs the 2026-11-09 one: 40 new face addresses, `heroes/<cls>/armors/overlay/<cls>33..42`
+for Bison, Chameleon, Mole, Monkey; every class now has faces 0-42 in TTO. Penguin and Whale's 33-42 were already in the
+2026-11-09 client but never reached the wardrobe (wardrobe_data.py takes TTO faces from the video folder's `tex/faces_tto`,
+extracted before them), so the six classes showed 10 TTO faces, the other six 20.
+- `pipeline/wardrobe_tto_fetch.py`: TOOLS finds the Bible's tools on either PC (it was the home path only; the office
+  has DecompiledSource_TTO_2026-11-18 / -23, not -14). Fetched `--out tto_assets/2026-11-30 --grep
+  "heroes/[a-z]+/armors/overlay/[a-z]+[0-9]+$"`: 516 addresses, 239 bundles, the decrypt key unchanged (371ad23a...).
+- New `pipeline/wardrobe_tto_faces.py`: adds every catalog face the data lacks (the texture's top-left 256 px, lossless
+  webp, as wardrobe_data.py) and its `{"n", "tto": true}` row to meta.json; compares the TTO faces already there. Run:
+  60 added (33-42 of Bison, Chameleon, Mole, Monkey, Penguin, Whale); all 180 TTO faces already in the data equal the
+  new client pixel for pixel (so the pipeline matches the old extraction); a rerun adds nothing and leaves meta.json
+  byte-identical. **A rerun of wardrobe_data.py drops the 60 from meta.json: rerun wardrobe_tto_faces.py after it**
+  (HANDOFF).
+- Online: `wardrobe/tto_released.json` faces = 23-42 for all 12 classes (was 23-32; its `_about` says so).
+- New `pipeline/wardrobe_faces_check.py` (the face picker per class: 20 TTO faces 23-42, all marked, every picture
+  loaded, face 42 worn from its tile, no page error; `--url` for a published copy): 13 ok locally. Bison's picker:
+  checks/faces/bison_faces.png.

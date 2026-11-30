@@ -45,7 +45,8 @@ folder as their sibling (`<this folder>\..\12tails-video`) and the Bible under e
 - Data: `pipeline\wardrobe_data.py` and its siblings (`wardrobe_icons.py`, `wardrobe_placements.py`, `wardrobe_tot.py`,
   `wardrobe_ui_assets.py`, `wardrobe_editions.py`, `bb_item_codes.py`, `wardrobe_nicknames.py`: the players' nicknames
   from the Bible's class guide, rerun when the Bible's nicknames change; `wardrobe_pets.py`: the pets, `wardrobe_tto_trinkets.py`:
-  Bloom Pulse, `wardrobe_tto_fetch.py`: decrypts TTO's bundles from the live install; the pet and trinket builds read a decrypted
+  Bloom Pulse, `wardrobe_tto_faces.py`: TTO's own faces from a decrypted client, rerun after `wardrobe_data.py`,
+  `wardrobe_tto_fetch.py`: decrypts TTO's bundles from the live install; the pet and trinket builds read a decrypted
   TTO client, NOTES.md "pets: built"); each docstring has its exact command line.
   Icons are 2x upscales (user 2026-11-13): after a build that adds icons, `py -3.10 pipeline\wardrobe_icons_upscale.py`
   (home PC: Real-ESRGAN; it takes the Bible's own upscale where one exists); `--check` lists any left at game size.
@@ -57,7 +58,8 @@ folder as their sibling (`<this folder>\..\12tails-video`) and the Bible under e
   (the piece menu), `wardrobe_sets_check.py`, `wardrobe_weapon_slot_check.py` (the one weapon topic), `wardrobe_nick_check.py` (the pickers' search and the Bible's nicknames), `wardrobe_fx_check.py`, `wardrobe_outfit_alpha_check.py` (outfits opaque, as the game's
   RGB24 + Diffuse), `wardrobe_pet_check.py` (the pet on stage, its picker, camera and downloads), `wardrobe_bloompulse_check.py`,
   `wardrobe_pets_live_check.py` (the pets on a published copy: the dist folder before a deploy, the live URL after),
-  `wardrobe_tto_pets_check.py` (the TTO pet picker, `wardrobe/tto_pets.html`), `wardrobe_set_ribbon_check.py` (the set
+  `wardrobe_tto_pets_check.py` (the TTO pet picker, `wardrobe/tto_pets.html`), `wardrobe_faces_check.py` (every class's
+  20 TTO faces in the face picker), `wardrobe_set_ribbon_check.py` (the set
   ribbon's Thai text centred by eye)
   (headless Playwright, pinned `uv run --no-project --with playwright==1.65.1 python -I pipeline/<check>.py`), and an isolated Playwright context for anything else so the user's own browser window is left alone.
 - Painting a skin (a reskin / repaint, `pipeline\wardrobe_bat_robe.py` and its like): open the live view for the user

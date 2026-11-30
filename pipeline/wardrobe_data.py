@@ -9,7 +9,8 @@ Everything is converted to three.js space here, which is build_rabbit.py's mirro
 positions x -> -x, quaternions (x, y, z, w) -> (x, -y, -z, w), bind poses S B S with S = diag(-1, 1, 1, 1), triangle
 winding chosen to agree with the stored normals. Sources: the class skeleton = BB's (outfits/<cls>_standard_mesh.json,
 extract.py), every outfit and every clip from the TTO client (tto_assets/<date>: BB's items and TTO's new ones;
-BB's clips sit in animation prefabs, TTO's new ones are bare AnimationClips), faces = BB overlays 0-22 + tex/faces_tto,
+BB's clips sit in animation prefabs, TTO's new ones are bare AnimationClips), faces = BB overlays 0-22 + tex/faces_tto
+(which lacks TTO's later faces: rerun wardrobe_tto_faces.py after this),
 props = props/json (extract_tto_props.py). All of these are read from the 12tails-video folder (the sibling
 folder; read only); the props' textures are copied into data/props/tex/ (wardrobe_props_tex.py). Clips keep the game's Hermite keys (mirrored; an infinite slope = a step,
 written as +-1e30); the app samples them.
