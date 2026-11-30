@@ -4166,3 +4166,10 @@ extracted before them), so the six classes showed 10 TTO faces, the other six 20
 - New `pipeline/wardrobe_faces_check.py` (the face picker per class: 20 TTO faces 23-42, all marked, every picture
   loaded, face 42 worn from its tile, no page error; `--url` for a published copy): 13 ok locally. Bison's picker:
   checks/faces/bison_faces.png.
+- **Deployed** (user: "each classes should have a total of 20 TTO exclusive faces, and deployed"; version
+  `d9f00d31-7e82-4e8b-92b0-b5ac0a256795`, rollback: 27e539ed): committed daefe35; published from its `git -c
+  core.autocrlf=false archive` with this folder's data: 10,055 -> 10,175 files (+120: the 60 faces 33-42 dropped before
+  and the 60 new), kept TTO faces 10 -> 20 for all 12 classes, data folder `data-01bfab38fc` (was c3a790c0b3), check: no
+  problems; wardrobe_dist_check errors [], wardrobe_faces_check on the dist 13 ok. From an empty folder with the Worker
+  script: 122 files uploaded. Live: wardrobe_faces_check --url the live site 13 ok (every class 43 faces, TTO 23-42 all
+  marked and loaded, face 42 worn), no page errors.
