@@ -39,7 +39,7 @@ SET_MARKS = """() => { const { C } = wardrobe.debug();
   const rec = (k, n) => (k === 'outfits' ? C.outfits.find(x => x.name === n) : (C.propLists[k] || []).find(x => x.name === n)) || {};
   const pieces = s => [['outfits', s.outfit, s.v || ''], ['weapons', s.R || s.L], ['weapons', s.L && s.L !== s.R ? s.L : null], ['accessories', s.Head], ['trinkets', s.Back]].filter(p => p[1]);
   return [...document.querySelectorAll('#pkBody .pk-item[data-s]:not([data-s="clear"])')].map(b => { const s = C.sets[+b.dataset.s];
-    return { name: b.title, mark: !!b.querySelector('.tto-mark'), all: pieces(s).every(([k, n, e]) => rec(k, n).tto || (k === 'outfits' && !!rec(k, n).ttoEditions?.includes(e))) }; }); }"""
+    return { name: b.title, mark: !!b.querySelector('img.tto-mark[alt=TTO]'), all: pieces(s).every(([k, n, e]) => rec(k, n).tto || (k === 'outfits' && !!rec(k, n).ttoEditions?.includes(e))) }; }); }"""
 
 
 def stem(n):                       # legendBowR_L -> legendBow

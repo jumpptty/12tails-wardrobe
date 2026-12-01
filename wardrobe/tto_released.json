@@ -1,9 +1,10 @@
 {
- "_about": "TTO items released for the public wardrobe (read by pipeline/wardrobe_publish.py). Made 2026-11-09 from the user's rules: every class's Halloween outfit, weapon(s) and hat; Bat Dream Band V and Dream Wand V; the Clap and Wai emotes; every TTO skill motion the Bible documents (not Buiten Offering's sanctumRaise, not Cat shikifujin); every TTO face, 23-42 per class (user 2026-11-30: \"each classes should have a total of 20 TTO exclusive faces, and deployed\"); the Legend's red star R, 70 ดด. (outfit edition legendR and every legendXR piece, user 2026-12-01: \"I allow these Legend_R series to be released\"); no Quotation Flag; every shared item except Aura Bloodmoon, Aura Undead Queen, Champion Wing, Moonlight Rabbit, Pumpkon Headband, Shade Wing (not released yet, user 2026-11-19), White Wing, Witchy Wing.",
+ "_about": "TTO items released for the public wardrobe (read by pipeline/wardrobe_publish.py). Made 2026-11-09 from the user's rules: every class's Halloween outfit, weapon(s) and hat; Bat Dream Band V and Dream Wand V; the Clap and Wai emotes; every TTO skill motion the Bible documents (not Buiten Offering's sanctumRaise, not Cat shikifujin); every TTO face, 23-42 per class (user 2026-11-30: \"each classes should have a total of 20 TTO exclusive faces, and deployed\"); the Legend's red star R, 70 ดด. (outfit edition legendR and every legendXR piece, user 2026-12-01: \"I allow these Legend_R series to be released\"); ToT's student set, outfit + hat + weapon(s), every class (user 2026-12-01: \"please Add ToT student uniform to the live deployment too\"); no Quotation Flag; every shared item except Aura Bloodmoon, Aura Undead Queen, Champion Wing, Moonlight Rabbit, Pumpkon Headband, Shade Wing (not released yet, user 2026-11-19), White Wing, Witchy Wing.",
  "bat": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -35,18 +36,21 @@
   "weapons": [
    "dreamWandV",
    "halloweenWand",
-   "legendWandR"
+   "legendWandR",
+   "studentWeapon"
   ],
   "accessories": [
    "dreamBandV",
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ]
  },
  "bison": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -79,11 +83,13 @@
   ],
   "weapons": [
    "halloweenAxe",
-   "legendHammerR"
+   "legendHammerR",
+   "studentWeapon"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ],
   "trinkets": [
    "legendTrinketR"
@@ -92,7 +98,8 @@
  "cat": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -127,11 +134,13 @@
   ],
   "weapons": [
    "halloweenDagger",
-   "legendDaggerR"
+   "legendDaggerR",
+   "studentWeapon"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ],
   "trinkets": [
    "legendTrinketR"
@@ -140,7 +149,8 @@
  "chameleon": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -177,11 +187,14 @@
    "halloweenArrow",
    "halloweenBow",
    "legendArrowR",
-   "legendBowR"
+   "legendBowR",
+   "studentBow",
+   "studentArrow"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ],
   "trinkets": [
    "legendTrinketR"
@@ -190,7 +203,8 @@
  "mole": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -226,17 +240,23 @@
   ],
   "weapons": [
    "halloweenPot",
-   "legendCannonR"
+   "legendCannonR",
+   "studentWeapon"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
+  ],
+  "trinkets": [
+   "legendTrinketR"
   ]
  },
  "monkey": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -270,11 +290,13 @@
   ],
   "weapons": [
    "halloweenMike",
-   "legendMikeR"
+   "legendMikeR",
+   "studentWeapon"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ],
   "trinkets": [
    "legendTrinketR"
@@ -283,7 +305,8 @@
  "panda": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -319,11 +342,13 @@
    "halloweenScarecrow_L",
    "halloweenScarecrow_R",
    "legendGauntletR_L",
-   "legendGauntletR_R"
+   "legendGauntletR_R",
+   "studentWeapon"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ],
   "trinkets": [
    "legendTrinketR"
@@ -332,7 +357,8 @@
  "penguin": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -365,17 +391,20 @@
   ],
   "weapons": [
    "halloweenStaff",
-   "legendScepterR"
+   "legendScepterR",
+   "studentWeapon"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ]
  },
  "rabbit": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -408,17 +437,20 @@
   ],
   "weapons": [
    "halloweenRifle",
-   "legendGunR"
+   "legendGunR",
+   "studentWeapon"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ]
  },
  "sheep": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -451,11 +483,13 @@
   ],
   "weapons": [
    "halloweenLantern",
-   "legendHarpR"
+   "legendHarpR",
+   "studentWeapon"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ],
   "trinkets": [
    "legendTrinketR"
@@ -464,7 +498,8 @@
  "whale": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -497,11 +532,14 @@
    "halloweenShield",
    "halloweenSpear",
    "legendLanceR",
-   "legendShieldR"
+   "legendShieldR",
+   "studentLance",
+   "studentShield"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ],
   "trinkets": [
    "legendTrinketR"
@@ -510,7 +548,8 @@
  "wolf": {
   "outfits": [
    "halloween",
-   "legendR"
+   "legendR",
+   "student"
   ],
   "faces": [
    23,
@@ -543,11 +582,13 @@
   ],
   "weapons": [
    "halloweenSword",
-   "legendSwordR"
+   "legendSwordR",
+   "studentWeapon"
   ],
   "accessories": [
    "halloweenHat",
-   "legendHelmetR"
+   "legendHelmetR",
+   "studentHat"
   ],
   "trinkets": [
    "legendTrinketR"

@@ -4232,3 +4232,31 @@ different", "I allow these Legend_R series to be released". Built in a worktree 
 - **Deployed** (version `eeeeec5a-2b0a-46b2-a914-f2c7fa1a06ac`, rollback 18a6b2a5): published from 87de727's archive (data
   unchanged, the page +178 bytes, check: no problems). Live: the set picker marks Legend R and Halloween in all 12 classes
   (Moon / Divine Goddess are local only), no errors. The test worktree C:\tmp\wr-legend removed.
+
+## 2026-12-01 (office), stars on every Legend icon; ToT's student set online
+
+User: "for all 70 ดล (armor, helmet, weapon, and trinket) the yellow star should be visible in the icon ... in the actual
+game, legend pieces without stars do not exist, this means that you must use 70ดด icon with red stars for the trinket
+too ... there should be no legend set without stars left", "please add 70ดด from ToT too together with their logos",
+"please Add ToT student uniform to the live deployment too".
+- **Icons:** BB's Legend icons are <tag>60 (no star), 61 (yellow), 62 (red); TTO's are the same pictures. The wardrobe
+  showed 60 on the plain outfit and pieces. `wardrobe_tto_legend_r.py` stars(): the plain Legend outfit and every plain
+  piece -> 61, every R one -> 62 (icons.json). BB's table had the Penguin's / Rabbit's legendTrinketR = t_pgn61 / t_rab61
+  (the yellow-star copy, same model) and legendTrinket_R = t_xx62 (no model): the 61 code joins legendTrinket,
+  legendTrinketR becomes the red-star one (62).
+- **R trinkets everywhere a model exists:** the Mole's R trinket is added with the plain picture (its R prefab draws it), tto,
+  released; the Penguin's and Rabbit's are BB's prefab (plain picture). R sets take their own edition's pieces (no tto
+  filter any more), never a plain one. The Bat has no Legend trinket model at all (BB's or TTO's: its trinket is particles),
+  so neither of its sets has one.
+- wardrobe_legend_r_check.py: + every Legend icon starred (61 plain / 62 R, per class), the R set's pieces all R by name.
+  49 ok. wardrobe_sets_check.py: the TTO mark = `img.tto-mark[alt=TTO]` (ToT's logo uses the same class).
+- **ToT online (the standing rule changed):** "ToT never goes online" held until now. wardrobe_publish.py: a ToT outfit /
+  prop (tot flag, or heroSkin: the student hat) is a candidate like a TTO item; released = local files, scrambled, kept with
+  "tot": true. index.html: `totMark` = ToT's logo `ui/tot.webp` (64 px from the ToT install's icon.ico, `C:\Program Files
+  (x86)\TalesofTails\icon.ico`) on ToT tiles, the piece menu head and an all-ToT set's tile (setToT); `ttoLocked` also
+  locks ToT pieces (preview only online). The publish allows ui/tot.webp beside tto.webp. tto_released.json: student +
+  studentHat + the student weapon(s), all 12 classes. ToT's clips still never go online (none asked).
+- **ToT's 70ดด: not done here.** The office's ToT install (C:\Program Files (x86)\TalesofTails, from August) packs its
+  data differently (game\TalesofTails.assets, 12TailsOnline_Data\Assets\*.tails) and ToT's decrypt recipe lives on the home
+  PC (D:\12tails-assets-archive\tot-skins-2026-11-07\_tools): HANDOFF. The student set's pieces have no icons (letter
+  tiles), as before; their icons are in the ToT client too.

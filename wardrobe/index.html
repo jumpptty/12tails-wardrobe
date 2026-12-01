@@ -1913,11 +1913,10 @@ async function buildSets() {
   for (const t of themes) {
     const mine = items.filter(i => i.theme === t);
     for (const v of ["", ...new Set(mine.map(i => i.v).filter(Boolean))]) {
-      // a TTO edition of the outfit (the Legend's red star R, "ttoEditions"): only its own TTO pieces, never a plain one in
-      // a slot it lacks (user 2026-12-01: the base piece "will make the set color looks inconsistent"; the Mole's trinket,
-      // and the Penguin's / Rabbit's BB legendTrinketR, t_pgn61, a second plain one)
+      // a TTO edition of the outfit (the Legend's red star R, "ttoEditions"): only its own edition's pieces, never a plain
+      // one in a slot it lacks (user 2026-12-01: the base piece "will make the set color looks inconsistent")
       const strict = !!v && !!C.outfits.find(o => o.name === outfitOf[t])?.ttoEditions?.includes(v);
-      const take = kind => { const c = mine.filter(i => i.kind === kind), own = c.filter(i => i.v === v && (!strict || i.tto));
+      const take = kind => { const c = mine.filter(i => i.kind === kind), own = c.filter(i => i.v === v);
         return (own.length || strict ? own : c.filter(i => !i.v)).sort((a, b) => a.num - b.num); };
       const s = { theme: t, v, outfit: outfitOf[t] || null, R: null, L: null,
                   Head: take("accessories")[0]?.name || null, Back: take("trinkets")[0]?.name || null };
@@ -1955,6 +1954,7 @@ const setPieces = s => [["outfits", s.outfit, s.v || ""], ["weapons", s.R || s.L
 // 2026-11-19: "set equipment from TTO should also carry TTO icon, if all components are TTO"); one BB piece in it: no mark
 const SET_SLOT = { outfits: "outfit", weapons: "R", accessories: "Head", trinkets: "Back" };
 // (the outfit counts as TTO's when the set wears its TTO edition: legend R, outfits.json "ttoEditions")
+const setToT = s => setPieces(s).every(([k, n]) => recOf(SET_SLOT[k], n).tot);   // the student set: ToT's logo
 const setTTO = s => setPieces(s).every(([k, n, e]) => recOf(SET_SLOT[k], n).tto || (k === "outfits" && !!recOf("outfit", n).ttoEditions?.includes(e)));
 function setNick(s) {
   return [nickOf("outfits", s.outfit, s.v || ""), nickOf("weapons", s.R || s.L), nickOf("accessories", s.Head), nickOf("trinkets", s.Back)].find(r => r?.nick);
@@ -3028,7 +3028,7 @@ const TTO_LOCK = new URLSearchParams(location.search).has("ttolock");
 const recOf = (slot, item) => (slot === "outfit" ? C.outfits.find(x => x.name === item) : (C.propLists[kindOf(slot)] || []).find(x => x.name === item))
   || (slot === "Pet" && PET_ROW[item]) || {};
 // a BB outfit's TTO edition (outfits.json "ttoEditions", the Legend's red star R: wardrobe_tto_legend_r.py) is TTO's while worn
-const ttoLocked = (slot, item) => TTO_LOCK && (!!recOf(slot, item).tto
+const ttoLocked = (slot, item) => TTO_LOCK && (!!recOf(slot, item).tto || !!recOf(slot, item).tot
   || (slot === "outfit" && C.state.outfit === item && !!recOf(slot, item).ttoEditions?.includes(C.state.edition)));
 // community skins: the send dialog's Turnstile site key (public by design); empty = no send action (the local copy; the
 // publish writes it from wardrobe/community_config.json "turnstile_site_key"; locally ?submitkey=<key> tries the dialog, e.g.
@@ -3053,7 +3053,7 @@ function pmHead(slot, item) {
   const meta = [SLOT_TH[slot], worn ? "ใส่อยู่" : "ยังไม่ได้ใส่",
     mine ? skinLabel(kind, item) : c && `สี <span class="num">${c}</span>${e ? ` <span class="ed">${e}</span>` : ""}`,
     sets.length && `เซ็ต ${setNameHTML(sets[0])}${sets.length > 1 ? ` +<span class="num">${sets.length - 1}</span>` : ""}`,
-    rec.tot ? "ของจาก ToT" : rec.tto ? ttoMark("ของจาก TTO", "pm-tto") + "ของจาก TTO" : ""].filter(Boolean);
+    rec.tot ? totMark("ของจาก ToT", "pm-tto") + "ของจาก ToT" : rec.tto ? ttoMark("ของจาก TTO", "pm-tto") + "ของจาก TTO" : ""].filter(Boolean);
   return `<div class="pm-head"><span class="pm-pic">${pic(icon, false, noIcon(item))}</span><span class="pm-txt">`
     + `<b class="pm-name">${slot === "Pet" ? esc(petName(item)) : nameHTML(item + ed)}</b><span class="pm-meta">${meta.join('<span class="sep" aria-hidden="true">·</span>')}</span></span></div>`;
 }
@@ -3944,9 +3944,11 @@ function closePicker() {
 // the name small under it, the tile edged a little gold
 const item = (attr, lbl, pressed, src, o = {}) =>
   `<button type="button" class="pk-item${o.nick ? " is-nick" : ""}" ${attr} aria-pressed="${pressed}"${o.title ? ` title="${o.title}"` : ""}><span class="pic${o.face ? " face" : ""}">${pic(src, o.face, o.fb)}${o.over || ""}</span>` +
-  (o.nick ? `<span class="lbl nk-main">${esc(o.nick)}</span><span class="nk-sub">${lbl}</span>` : `<span class="lbl">${lbl}</span>`) + `${!o.dot ? "" : o.dot === "tot" ? `<i class="dot tot" title="ของจาก ToT"></i>` : ttoMark(o.face ? "หน้าจาก TTO" : "ของจาก TTO")}</button>`;
+  (o.nick ? `<span class="lbl nk-main">${esc(o.nick)}</span><span class="nk-sub">${lbl}</span>` : `<span class="lbl">${lbl}</span>`) + `${!o.dot ? "" : o.dot === "tot" ? totMark("ของจาก ToT") : ttoMark(o.face ? "หน้าจาก TTO" : "ของจาก TTO")}</button>`;
 // TTO's mark (user 2026-11-09: "Change the pink dot to TTO small logo instead"): TTO's own logo on its tiles, in the menu
 const ttoMark = (title, cls = "dot tto-mark") => `<img class="${cls}" alt="TTO" title="${title}" src="${UI_DIR}tto.webp">`;
+// ToT's mark (user 2026-12-01: ToT's items "together with their logos"): ToT's own logo (its launcher's icon.ico), as TTO's
+const totMark = (title, cls = "dot tto-mark") => `<img class="${cls}" alt="ToT" title="${title}" src="${UI_DIR}tot.webp">`;
 const badge = x => (x.tot ? "tot" : x.tto);           // pink dot = TTO's own, blue = ToT's own (wardrobe_tot.py)
 const isBare = () => C.state.outfit === "standard" && !C.state.edition && !C.state.R && !C.state.L && !C.state.Back
   && (C.state.Head || null) === (BASE_HEAD[C.cls] || null);
@@ -4016,7 +4018,7 @@ async function openPicker(t, opts = {}) {
             return `<button type="button" class="pk-item${nk ? " is-nick" : ""}" data-s="${i}" aria-pressed="${setWorn(s)}" title="${esc(setName(s))}">` +
               `<span class="pic">${pic(setIcon(s), false, noIcon(s.theme))}</span>` +
               (nk ? `<span class="lbl nk-main">${esc(nk)}</span><span class="nk-sub">${setNameHTML(s)}</span>` : `<span class="lbl">${setNameHTML(s)}</span>`) +
-              `<span class="cnt"><span class="num">${s.pieces}</span> ชิ้น</span><span class="parts">${setParts(s)}</span>${setTTO(s) ? ttoMark("เซ็ตจาก TTO") : ""}</button>`; }).join(""));
+              `<span class="cnt"><span class="num">${s.pieces}</span> ชิ้น</span><span class="parts">${setParts(s)}</span>${setTTO(s) ? ttoMark("เซ็ตจาก TTO") : setToT(s) ? totMark("เซ็ตจาก ToT") : ""}</button>`; }).join(""));
       pick(b => (b.dataset.s === "clear" ? stripAll() : equipSet(sets[+b.dataset.s])));
     };
     inp.oninput = draw; draw();

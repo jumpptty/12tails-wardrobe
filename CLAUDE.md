@@ -76,7 +76,9 @@ folder as their sibling (`<this folder>\..\12tails-video`) and the Bible under e
   Claude may deploy when the user asks for it (user 2026-11-09: "please change that Claude.md setting then deploy"),
   always from an empty folder, never from the video folder. Online it carries BB content plus the TTO items in `wardrobe\tto_released.json` (the
   user's content rule, enforced by the publish; TTO is preview only online: no downloads or uploads, and no community
-  skins for TTO pieces at all; uploading onto TTO pieces is for the local copy only). ToT never goes online. The deploy names the Worker script
+  skins for TTO pieces at all; uploading onto TTO pieces is for the local copy only). ToT goes online only as the released
+  list names it (since 2026-12-01 the student set: user "please Add ToT student uniform to the live deployment too"), the same
+  way: preview only, scrambled, with ToT's logo. The deploy names the Worker script
   `pipeline\site_worker.mjs` (the community skins' send route; NOTES.md "Online copy"). Community skins: two separate
   uploads: อัปโหลดลายของคุณ stays in the visitor's browser; ส่งลายนี้ให้ทีมงาน sends one skin to the user's private
   Discord channel; approved (✅) ones come in with `pipeline\wardrobe_community.py`, then publish + deploy.

@@ -10,6 +10,7 @@ Serves this folder on a free port unless --url names a copy. Side by side render
 left, R right). Exit 1 on a failure.
 """
 import asyncio
+import re
 import io
 import socket
 import subprocess
@@ -39,6 +40,14 @@ async def wear(pg, label):
 POINT = """() => { const { pieceAt, renderer } = wardrobe.debug(), r = renderer.domElement.getBoundingClientRect(), hits = [];
   for (let y = r.top + r.height * .3; y < r.bottom; y += 8) for (let x = r.left + r.width * .3; x < r.right - r.width * .2; x += 8) { const t = pieceAt(x, y); if (t?.slot === 'outfit') hits.push([x, y]); }
   return hits.length ? hits[Math.floor(hits.length / 2)] : null; }"""
+# every Legend tile's icon (the outfit's per edition and each piece's): 61 = yellow star on the plain ones, 62 = red on R
+ICONS = """async () => { const d = wardrobe.debug(), url = performance.getEntriesByType('resource').map(e => e.name).find(n => /\/icons\.json/.test(n));
+  const ic = (await (await fetch(url)).json())[d.C.cls], out = { plain: [], red: [] };
+  for (const k of ['accessories', 'weapons', 'trinkets'])
+    for (const p of d.C.propLists[k] || []) { if (!/^legend/.test(p.name)) continue; const v = ic[k]?.[p.name] || ic[k]?.[p.name.replace(/_[LR]$/, '')];
+      if (v?.icon) out[/[a-z0-9]R(_[LR])?$/.test(p.name) ? 'red' : 'plain'].push(v.icon); }
+  const o = ic.outfits?.legend; if (o) { out.plain.push(o.icon); if (o.editions?.R) out.red.push(o.editions.R); }
+  return out; }"""
 MENU = "() => [...document.querySelectorAll('#pmenu .pm-item')].map(b => b.dataset.a)"
 fails = []
 
@@ -89,10 +98,15 @@ async def main():
                 diff = float(np.abs(np.asarray(pics[0], float) - np.asarray(pics[1], float)).mean())
                 at0, at1 = wore["legend"]["at"], wore["legend R"]["at"]
                 same_place = {k: at0.get(k) == at1.get(k) for k in at1 if k in at0}
-                no_plain = all(wore["legend R"]["tto"].get(k) for k in ("R", "L", "Head", "Back") if st.get(k)) or cls == "bat"
+                no_plain = all(re.match(r"^legend.*[a-z0-9]R(_[LR])?$", st[k]) for k in ("R", "L", "Head", "Back") if st.get(k))
+                icons = await pg.evaluate(ICONS)
+                check(all(i.endswith("61.webp") for i in icons["plain"]) and all(i.endswith("62.webp") for i in icons["red"])
+                      and len(icons["plain"]) >= 3 and len(icons["red"]) >= 3,
+                      f"{cls:9} star icons: legend {sorted({i.rsplit('/', 1)[1] for i in icons['plain']})}, "
+                      f"legend R {sorted({i.rsplit('/', 1)[1] for i in icons['red']})}")
                 check(all(same_place.values()) and no_plain,
                       f"{cls:9} legend R pieces placed as the plain ones ({', '.join(f'{k} {at1[k]}' for k in at1)}), "
-                      f"every piece TTO's red star (no plain one in the set){'' if st.get('Back') else ', no trinket'}")
+                      f"every piece a red-star one (no plain one in the set){'' if st.get('Back') else ', no trinket'}")
                 check(pieces_ok and st["outfit"] == "legend" and st["edition"] == ("R" if has_ed else "") and diff > 2
                       and (has_ed or cls == "bat"),
                       f"{cls:9} legend R: edition {st['edition'] or '-'}, pieces {[st[k] for k in ('R', 'L', 'Head', 'Back') if rs.get(k)]}, "

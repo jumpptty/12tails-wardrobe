@@ -39,7 +39,9 @@ clips, faces; "all": accessories, trinkets, pets). TTO-sourced = what the BB rul
 no BB prefab or file to compare with, or a 3D file that differs from BB's (TTO's copy of a BB item). A released one is
 published from the local data (there is no BB file to re-take it from), with its own textures and icons, and marked
 "tto": true (the page shows the TTO mark and keeps it preview-only: TTO_LOCK). Every candidate, released or not, is
-listed in <out>_tto.json for the picker. ToT's own items never go online. With no tto_released.json, TTO's faces follow
+listed in <out>_tto.json for the picker. ToT's own items go online only when the released list names them (since 2026-12-01, the student set: user "please Add
+ToT student uniform to the live deployment too"), as released TTO items are (local files, scrambled, preview only), marked
+"tot" (the page shows ToT's logo, ui/tot.webp). With no tto_released.json, TTO's faces follow
 the old rule (TTO_FACES_ALL_RELEASED, else the first half per class by face number, plan ruling R8). rig.json (BB's skeleton,
 built from the BB rip by extract.py) is copied as built; placements.json (TTO's own mount table, Config/*Placement)
 keeps only the entries of published items' codes.
@@ -86,6 +88,7 @@ PAGE_DIRS = ("fx_cues", "fxparts")
 UI_DIR = "ui"                                          # <src>/ui/recolor<n>.webp: the page's own pictures (the colour topic)
 UI_ICON = re.compile(r"recolor([1-5])\.webp")          # = BB's Recolor Drug n, gamegui/icons/items/field/rsc<n>.png
 UI_TTO = "tto.webp"                    # the TTO mark on TTO's tiles (user 2026-11-09: "Change the pink dot to TTO small logo")
+UI_TOT = "tot.webp"                    # the ToT mark on ToT's tiles (ToT's own icon.ico, 2026-12-01: ToT's student set online)
 UI_COUNT = 5                                           # the page shows colours 1-5: all five pictures are needed
 UI_CROP = (4, 7, 56, 59)                               # the potions' common square in BB's 64 px icons (task 14b)
 UI_MAX_DIFF = 6                                        # mean absolute difference per channel, at BB's size, over black
@@ -820,13 +823,11 @@ def publish_outfits(run, cls):
     icons = run.load("icons.json", default={}).get(cls, {}).get("outfits", {})
     for o in run.load(f"{cls}/outfits.json"):
         name = f"{cls}/{o['name']}"
-        if o.get("tot"):
-            run.drop("outfits", name, "ToT's own outfit (never online)")
-            continue
         if not o["colors"]:              # a wardrobe_data.py bug (bat/shirt, mole/steamSuit, wolf/novice); ruling R24
             run.drop("outfits", name, "no colours: cannot be dressed")
             continue
-        why = "TTO's own outfit (tto flag)" if o.get("tto") else run.bb.compare_outfit(cls, o, run.data / cls / f"o_{o['name']}.bin")
+        why = ("ToT's own outfit (tot flag)" if o.get("tot") else "TTO's own outfit (tto flag)" if o.get("tto")
+               else run.bb.compare_outfit(cls, o, run.data / cls / f"o_{o['name']}.bin"))
         if why and run.candidate(cls, "outfits", o["name"], why, icon=(icons.get(o["name"]) or {}).get("icon")):
             # released TTO: the local mesh and textures, every colour and edition the data has
             colours = [c for c in o["colors"] if run.local_copy(f"{cls}/tex/{o['name']}{c}.webp", scrambled=True)]
@@ -836,7 +837,8 @@ def publish_outfits(run, cls):
             if not colours or not run.local_copy(f"{cls}/o_{o['name']}.bin", scrambled=True):
                 run.drop("outfits", name, "released TTO outfit, but its mesh or colour textures are not in the data")
                 continue
-            out = {k: v for k, v in o.items() if k != "editions"} | {"colors": colours, "tto": True}
+            # a released ToT item keeps its own mark (the ToT logo), a TTO one gets TTO's; both preview only online
+            out = {k: v for k, v in o.items() if k != "editions"} | {"colors": colours} | ({"tot": True} if o.get("tot") else {"tto": True})
             kept.append(out | ({"editions": editions} if editions else {}))
             continue
         if why:
@@ -963,11 +965,9 @@ def publish_props(run, cls, kind):
     slot = run.load("icons.json", default={}).get(cls, {}).get(kind, {})
     for p in run.load(f"{cls}/props_{kind}.json", default=[]):
         name = f"{cls}/{p['name']}"
-        if p.get("tot") or p.get("heroSkin"):
-            run.drop(report_kind, name, "ToT's own item (never online)")
-            continue
         textures = sorted({m["tex"] for n in p["nodes"] for m in n.get("mats", []) if m.get("tex")})
-        why = "TTO's own item (tto flag)" if p.get("tto") else run.bb.compare_prop(cls, kind, p)
+        tot = bool(p.get("tot") or p.get("heroSkin"))      # ToT's (its student hat is skinned to the hero: heroSkin)
+        why = "ToT's own item (tot flag)" if tot else "TTO's own item (tto flag)" if p.get("tto") else run.bb.compare_prop(cls, kind, p)
         if why:
             ic = slot.get(p["name"]) or slot.get(strip_hand(p["name"])) or slot.get(p["name"].lower()) or {}
             if run.candidate(cls, kind, p["name"], why, icon=ic.get("icon")):
@@ -975,7 +975,7 @@ def publish_props(run, cls, kind):
                 if miss:
                     run.drop(report_kind, name, "released TTO item, but " + miss)
                 else:
-                    kept.append(dict(p, tto=True))
+                    kept.append(dict(p, tot=True) if tot else dict(p, tto=True))
             else:
                 run.drop(report_kind, name, why + ("; not in the released list" if p.get("tto") else ""))
             continue
@@ -984,7 +984,7 @@ def publish_props(run, cls, kind):
             run.drop(report_kind, name, why)
         else:
             kept.append(p)
-    run.write_json(f"{cls}/props_{kind}.json", kept, scrambled=any(p.get("tto") for p in kept))
+    run.write_json(f"{cls}/props_{kind}.json", kept, scrambled=any(p.get("tto") or p.get("tot") for p in kept))
     return kept
 
 
@@ -1319,7 +1319,7 @@ def verify_ui_icons(src, bb):
     if UI_TTO not in names:
         raise PublishError(f"{UI_DIR}/{UI_TTO}: the TTO mark is missing")
     for name in names:
-        if name == UI_TTO:                  # TTO's own logo, not BB's: allowed since TTO is online (2026-11-09)
+        if name in (UI_TTO, UI_TOT):        # TTO's / ToT's own logo, not BB's: allowed since each is online (2026-11-09, 2026-12-01)
             continue
         m = UI_ICON.fullmatch(name)
         if not m:

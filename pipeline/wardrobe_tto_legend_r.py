@@ -27,7 +27,9 @@ Writes, in wardrobe/data:
   props/tex/<texture>.png        the red-star textures
   icons.json                     an R piece BB's code table lacks (the Penguin's legendHelmetR): its Legend R code and
                                  icon (c_pgn62, icons/accessory/pgn62.webp), or the page has no TTO placement for it
-Every R picture is checked against its plain one (mean RGB difference > 2 of 255, or the piece is skipped and listed).
+Every R picture is checked against its plain one (mean RGB difference > 2 of 255, or the piece is skipped and listed),
+except a trinket: the game's R trinket prefab may draw the plain picture (the Mole's), and it is kept so (no Legend piece
+lacks its starred R in the game). Icons: stars() points every Legend tile at its star, 61 yellow / 62 red.
 Run it again after wardrobe_data.py (it rewrites outfits.json and the prop lists) and after
 wardrobe_icons.py / bb_item_codes.py (each rewrites icons.json). A rerun is idempotent.
 """
@@ -55,6 +57,25 @@ R_NAME = re.compile(r"^legend.*[a-z0-9]R(_[LR])?$")   # legendTrinketR, legendGa
 def differ(a, b):
     a, b = (np.asarray(x.convert("RGB").resize((256, 256)), float) for x in (a, b))
     return float(np.abs(a - b).mean())
+
+
+def stars(ic, report, cls):
+    """Every Legend icon with its star (user 2026-12-01: "70ดล all piece icons must have the yellow star, and 70ดด the red
+    star"; BB's icons <tag>60 = no star, 61 = yellow, 62 = red): the plain outfit and pieces take 61, the R ones 62. BB's
+    code table names the Penguin's and Rabbit's 61 trinket legendTrinketR (the yellow-star copy of the same model) and their
+    62 one legendTrinket_R (no model of its own): the 61 code joins legendTrinket, legendTrinketR becomes the 62 one."""
+    num = lambda v, n: dict(v, icon=re.sub(r"\d+\.webp$", n + ".webp", v["icon"])) if v.get("icon") else v
+    if "legend" in ic.get("outfits", {}):
+        ic["outfits"]["legend"] = num(ic["outfits"]["legend"], "61")
+    for kind in KINDS:
+        own = ic.get(kind, {})
+        if "legendTrinket_R" in own and "legendTrinketR" in own and "legendTrinket" in own:
+            own["legendTrinket"]["codes"] = own["legendTrinket"]["codes"] + [c for c in own["legendTrinketR"]["codes"] if c not in own["legendTrinket"]["codes"]]
+            own["legendTrinketR"] = own.pop("legendTrinket_R")
+            report.append(f"{cls} legendTrinketR: the red-star code {own['legendTrinketR']['codes']} (its 61 code joins legendTrinket)")
+        for n, v in list(own.items()):
+            if n.startswith("legend"):
+                own[n] = num(v, "62" if R_NAME.match(n) else "61")
 
 
 def main():
@@ -133,8 +154,13 @@ def main():
                             mat["tex"] = r + ".png"
                             swapped.append(r)
                 if not swapped:
-                    report.append(f"{cls} {rname}: no red-star texture that looks different, skipped")
-                    continue
+                    # no red-star picture: the game's R trinket prefab draws the plain one (the Mole's; the Penguin's and
+                    # Rabbit's are BB's own legendTrinketR, kept as they are). Every Legend piece has its starred R in the
+                    # game (user 2026-12-01: "legend pieces without stars do not exist"), so the R trinket stays, plain-looking
+                    if kind != "trinkets" or any(x["name"] == rname for x in props):
+                        report.append(f"{cls} {rname}: {'kept as it is' if kind == 'trinkets' else 'no red-star texture, skipped'}")
+                        continue
+                    report.append(f"{cls} {rname}: the plain texture, as the game's R prefab draws it")
                 new.update(name=rname, tto=True)
                 i = next((k for k, x in enumerate(props) if x["name"] == rname), None)
                 if i is None:
@@ -142,7 +168,8 @@ def main():
                 else:
                     props[i] = new
                 changed = True
-                report.append(f"{cls} {rname}: {', '.join(sorted(set(swapped)))}")
+                if swapped:
+                    report.append(f"{cls} {rname}: {', '.join(sorted(set(swapped)))}")
                 # its code, for TTO's placement (placementOf) and the tile's icon: BB's code table names most R pieces
                 # (c_wlf62 legendHelmetR); one it lacks (the Penguin's helmet) takes the Legend R number (the outfit's
                 # R icon, armor/pgn62) on the plain piece's code: c_pgn62, TTO's own (placed and drawn by the game)
@@ -157,6 +184,8 @@ def main():
                     report.append(f"{cls} {stem}: code {code} (not in BB's table)")
             if changed:
                 json.dump(props, open(pp, "w"))
+    for cls in (c["cls"] for c in meta["classes"]):
+        stars(icons[cls], report, cls)
     json.dump(icons, open(ip, "w", encoding="utf-8", newline=""), separators=(",", ":"))
     print(*report, sep="\n")
 
