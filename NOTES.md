@@ -4279,3 +4279,5 @@ too ... there should be no legend set without stars left", "please add 70ดด 
   flags an R trinket with no red-star picture `"lookAlike": true` (the Mole's, Penguin's, Rabbit's; they stay pieces with
   the red-star icon); index.html: a TTO-edition set leaves lookAlike pieces out (and empties the slot). Legend check: + the
   70ดด set tile carries TTO's logo, per class: 61 ok; sets check errors [].
+- **Deployed** (version `a845f614-7b20-46c9-8a7c-22c2306e0f97`, rollback 48a124ed): from 4acf823's archive, check: no problems.
+  Live: legend check --url, every 70ดด set tile has TTO's logo, the Mole / Penguin / Rabbit R sets without a trinket.
