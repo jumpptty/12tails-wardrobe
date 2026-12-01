@@ -4287,3 +4287,6 @@ too ... there should be no legend set without stars left", "please add 70ดด 
   ToT piece without an icon at it (38: outfit, hat, weapon(s) x 12). Checked: the set tile and every Student tile in the
   outfit / hat / weapon pickers, all 12 classes. Rerun after wardrobe_icons.py / bb_item_codes.py. (Reading the clipboard
   with PowerShell works, Clipboard.GetImage(): it held another screenshot at the time, deleted unused.)
+- **Deployed** (version `6f18f9e1-ea54-4c0e-b651-22a2627e7c43`, rollback a845f614): from f5e0c51's archive, +1 file
+  (icons/tot/student.webp), check: no problems. Live: every ToT tile in all 12 classes shows the placeholder (loaded), the
+  ToT live check OK, no errors.
