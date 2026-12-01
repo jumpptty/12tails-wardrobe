@@ -4348,4 +4348,5 @@ User: "do the ToT 70ดด task" (the HANDOFF item; first ask: "please add 70ด
   (as TTO's were): a slot with no piece of the edition stays empty and is taken off on equip. Changes: Penguin archMage
   R / V scepter R / V, starSage R no starGlasses (shared, plain only), Sheep enchanter R enchantBandR, Wolf blade R
   knifeSwordR, standard R simpleBandanaR, standard V no bandana (none exists). Checks: sets errors [], weapon slot 0
-  fails, Legend R ok. Not deployed.
+  fails, Legend R ok. Committed 68031f6; published from its archive with this folder's data (check: no problems, +729
+  bytes, the page only), deployed version 060a67a2 (1 file); live: the 7 sets read as above (rollback 49aa3673).
