@@ -5,7 +5,8 @@ bow", "Panda doesn't have Worm R in the armor selection, but it can be chosen fr
   - editions: every outfits.json R / V edition, whether a set reaches it and whether the ชุด picker has its tile (one
     per edition since 2026-11-09); Panda's Worm R picked there, undone, and plain Worm dropping the edition
   - TTO's mark on a set tile exactly when every piece of the set is TTO's (user 2026-11-19: "set equipment from TTO should
-    also carry TTO icon, if all components are TTO"): no all-TTO set unmarked, no set with a BB piece marked
+    also carry TTO icon, if all components are TTO"): no all-TTO set unmarked, no set with a BB piece marked (a BB outfit worn in its TTO
+    edition, legend R, counts as TTO's: 2026-12-01)
 Writes <out>/sets.json and <out>/panda_outfits.png; exit 1 on a foreign weapon, an edition no set reaches or with no
 ชุด tile, a wrong pressed tile, or a set tile's TTO mark wrong.
 uv run --no-project --with playwright python -I pipeline/wardrobe_sets_check.py D:/12tails-wardrobe checks/<dir>"""
@@ -36,9 +37,9 @@ DUMP = """() => { const { C } = wardrobe.debug();
 # each set tile of the open set picker: TTO's mark on it, and whether every piece of its set is TTO's (its record's tto)
 SET_MARKS = """() => { const { C } = wardrobe.debug();
   const rec = (k, n) => (k === 'outfits' ? C.outfits.find(x => x.name === n) : (C.propLists[k] || []).find(x => x.name === n)) || {};
-  const pieces = s => [['outfits', s.outfit], ['weapons', s.R || s.L], ['weapons', s.L && s.L !== s.R ? s.L : null], ['accessories', s.Head], ['trinkets', s.Back]].filter(p => p[1]);
+  const pieces = s => [['outfits', s.outfit, s.v || ''], ['weapons', s.R || s.L], ['weapons', s.L && s.L !== s.R ? s.L : null], ['accessories', s.Head], ['trinkets', s.Back]].filter(p => p[1]);
   return [...document.querySelectorAll('#pkBody .pk-item[data-s]:not([data-s="clear"])')].map(b => { const s = C.sets[+b.dataset.s];
-    return { name: b.title, mark: !!b.querySelector('.tto-mark'), all: pieces(s).every(([k, n]) => rec(k, n).tto) }; }); }"""
+    return { name: b.title, mark: !!b.querySelector('.tto-mark'), all: pieces(s).every(([k, n, e]) => rec(k, n).tto || (k === 'outfits' && !!rec(k, n).ttoEditions?.includes(e))) }; }); }"""
 
 
 def stem(n):                       # legendBowR_L -> legendBow

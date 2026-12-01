@@ -1954,7 +1954,8 @@ const setPieces = s => [["outfits", s.outfit, s.v || ""], ["weapons", s.R || s.L
 // a set whose every piece is TTO's own (its record's tto) carries TTO's mark on its tile, as a TTO piece's tile does (user
 // 2026-11-19: "set equipment from TTO should also carry TTO icon, if all components are TTO"); one BB piece in it: no mark
 const SET_SLOT = { outfits: "outfit", weapons: "R", accessories: "Head", trinkets: "Back" };
-const setTTO = s => setPieces(s).every(([k, n]) => recOf(SET_SLOT[k], n).tto);
+// (the outfit counts as TTO's when the set wears its TTO edition: legend R, outfits.json "ttoEditions")
+const setTTO = s => setPieces(s).every(([k, n, e]) => recOf(SET_SLOT[k], n).tto || (k === "outfits" && !!recOf("outfit", n).ttoEditions?.includes(e)));
 function setNick(s) {
   return [nickOf("outfits", s.outfit, s.v || ""), nickOf("weapons", s.R || s.L), nickOf("accessories", s.Head), nickOf("trinkets", s.Back)].find(r => r?.nick);
 }

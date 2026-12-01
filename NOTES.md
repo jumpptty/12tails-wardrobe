@@ -4221,3 +4221,11 @@ different", "I allow these Legend_R series to be released". Built in a worktree 
   plain piece, no plain piece in the set, the stage differs from plain legend (mean > 2: Bat 4.0 .. Mole 26.6), the R tile
   marked; `--url` a published copy: the outfit menu has no download while R is worn. 37 ok locally; sets / menu / faces
   checks pass; publish + repo_rules tests OK. Test publish: no Legend piece dropped, TTO released 378 -> 424.
+- **Deployed** (user: "Yes, all three": fast-forward, push, deploy; version `18a6b2a5-2ddc-423f-a65a-48f4fc03f855`, rollback
+  d9f00d31): main fast-forwarded to 47b9997 and pushed (the "Coordinated edits" session was gone); published from its
+  archive with this folder's data: 10,175 -> 10,294 files, data-e31b8b44b7, TTO released 378 -> 425, check: no problems; 167
+  files uploaded. Live: wardrobe_legend_r_check --url 37 ok (preview only while R is worn), faces check 13 ok.
+- **The set tile's TTO logo** (user: "the deployed ones forgot TTO logo btw"): the R pieces and the R outfit tile had it,
+  the "Legend R" set tile not: `setTTO` took the Legend outfit as BB's. Now an outfit worn in its TTO edition counts as
+  TTO's (index.html setTTO; wardrobe_sets_check.py's rule the same, passing the set's edition): Legend R marked in all 12
+  classes, no set with a BB piece marked; sets check errors [].
