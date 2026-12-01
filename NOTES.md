@@ -4229,3 +4229,6 @@ different", "I allow these Legend_R series to be released". Built in a worktree 
   the "Legend R" set tile not: `setTTO` took the Legend outfit as BB's. Now an outfit worn in its TTO edition counts as
   TTO's (index.html setTTO; wardrobe_sets_check.py's rule the same, passing the set's edition): Legend R marked in all 12
   classes, no set with a BB piece marked; sets check errors [].
+- **Deployed** (version `eeeeec5a-2b0a-46b2-a914-f2c7fa1a06ac`, rollback 18a6b2a5): published from 87de727's archive (data
+  unchanged, the page +178 bytes, check: no problems). Live: the set picker marks Legend R and Halloween in all 12 classes
+  (Moon / Divine Goddess are local only), no errors. The test worktree C:\tmp\wr-legend removed.
