@@ -4326,4 +4326,12 @@ User: "do the ToT 70ดด task" (the HANDOFF item; first ask: "please add 70ด
   errors []; weapon slot 97 ok; nicknames 3813 ok; the menu check's only errors are aborted loads (emote icons, a Wolf
   voice; files present); unit tests 157 OK. Test publish (scratch folder): check: no problems, TTO released 464 -> 514
   (+12 legendT, +38 T pieces), legend T kept with totEditions; wardrobe_tot_legend_check --url on it: 74 ok (the Wolf's
-  menu in legend T: change / view only). Not deployed (the user decides).
+  menu in legend T: change / view only).
+- **Deployed** (user: "Commit, push, deploy"; version `49aa3673-413f-4139-9758-a50363c4befc`, rollback 6f18f9e1): committed
+  7f09b56 (only this work: the skin sessions' edits in index.html / NOTES / HANDOFF left unstaged), published with `--src`
+  = its `git -c core.autocrlf=false archive` wardrobe/ and this folder's data: 10,483 files, data-09961a95d7, released
+  514, check: no problems; from an empty folder with the Worker script: 145 files uploaded. Live: the first two checks right
+  after the deploy timed out on the first load (fine a few minutes later: page up in 5 s, no errors);
+  wardrobe_tot_legend_check --url 73 of 74 ok (the Wolf's menu in legend T: change / gallery / view, no download; no page
+  errors), the one miss the Bat's T set read 1.5 s after the click as R pieces: a probe on the live page wears
+  legendWandT + legendHelmetT at 1.5 s, so a timing slip of the first class.

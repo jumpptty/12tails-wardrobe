@@ -115,7 +115,7 @@ Still open:
   `wardrobe_data.py`, `wardrobe_icons.py` or `bb_item_codes.py`, after the TTO Legend R step above (home PC: the ToT
   install): `uv run --no-project --with UnityPy --with pillow --with cryptography python -I pipeline/wardrobe_tot_legend_r_extract.py`
   (once per ToT patch) and `uv run --no-project --with pillow --with numpy python -I pipeline/wardrobe_tot_legend_r.py`,
-  or the T edition and pieces drop out. Keep this item. Not deployed yet (the user decides).
+  or the T edition and pieces drop out. Keep this item. Live since version 49aa3673.
 - **TTO's faces 33-42 (2026-11-30, NOTES.md "every class's 20 TTO faces"):** the data has 20 TTO faces per class now,
   60 of them from `pipeline/wardrobe_tto_faces.py`, not from the video folder's `tex/faces_tto`. Pull; nothing to rebuild.
   After any rerun of `wardrobe_data.py`, run `py -3 pipeline/wardrobe_tto_fetch.py --out tto_assets/2026-11-30 --grep
