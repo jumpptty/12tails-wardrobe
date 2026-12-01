@@ -4271,3 +4271,5 @@ too ... there should be no legend set without stars left", "please add 70ดด 
   and ToT items count as TTO's for icons. How widespread: published vs local icons.json now differ in **one** entry, not a
   Legend one: the Bat's Queen outfit has no icon online (BB's rip lacks armor/bat38.png; BB item, so the rule stands).
   wardrobe_legend_r_check.py now fails a missing R edition icon instead of skipping it.
+- **Deployed** (version `48a124ed-c4c4-4a59-8d11-3a76850b531d`, rollback 01c142dc): 10,383 files (+1: armor/rab62), check: no
+  problems. Live: wardrobe_legend_r_check --url, every class's star icons 61 / 62 (the Rabbit's legend R rab62), no errors.
