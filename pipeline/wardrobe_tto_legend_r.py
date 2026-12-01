@@ -29,7 +29,7 @@ Writes, in wardrobe/data:
                                  icon (c_pgn62, icons/accessory/pgn62.webp), or the page has no TTO placement for it
 Every R picture is checked against its plain one (mean RGB difference > 2 of 255, or the piece is skipped and listed),
 except a trinket: the game's R trinket prefab may draw the plain picture (the Mole's), and it is kept so (no Legend piece
-lacks its starred R in the game). Icons: stars() points every Legend tile at its star, 61 yellow / 62 red.
+lacks its starred R in the game), flagged "lookAlike": true, which keeps it out of the R set. Icons: stars() points every Legend tile at its star, 61 yellow / 62 red.
 Run it again after wardrobe_data.py (it rewrites outfits.json and the prop lists) and after
 wardrobe_icons.py / bb_item_codes.py (each rewrites icons.json). A rerun is idempotent.
 """
@@ -157,10 +157,20 @@ def main():
                     # no red-star picture: the game's R trinket prefab draws the plain one (the Mole's; the Penguin's and
                     # Rabbit's are BB's own legendTrinketR, kept as they are). Every Legend piece has its starred R in the
                     # game (user 2026-12-01: "legend pieces without stars do not exist"), so the R trinket stays, plain-looking
-                    if kind != "trinkets" or any(x["name"] == rname for x in props):
-                        report.append(f"{cls} {rname}: {'kept as it is' if kind == 'trinkets' else 'no red-star texture, skipped'}")
+                    # "lookAlike": it looks like the plain one, so the R set leaves it out (user 2026-12-01: "If the red star
+                    # trinket looks the same as the yellow star ones ... don't include them in the set"); it stays a piece
+                    if kind != "trinkets":
+                        report.append(f"{cls} {rname}: no red-star texture, skipped")
                         continue
-                    report.append(f"{cls} {rname}: the plain texture, as the game's R prefab draws it")
+                    old = next((x for x in props if x["name"] == rname), None)
+                    if old is not None:
+                        if not old.get("lookAlike"):
+                            old["lookAlike"] = True
+                            changed = True
+                        report.append(f"{cls} {rname}: kept as it is, looks like the plain one (out of the R set)")
+                        continue
+                    new["lookAlike"] = True
+                    report.append(f"{cls} {rname}: the plain texture, as the game's R prefab draws it (out of the R set)")
                 new.update(name=rname, tto=True)
                 i = next((k for k, x in enumerate(props) if x["name"] == rname), None)
                 if i is None:

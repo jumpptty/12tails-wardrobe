@@ -4273,3 +4273,9 @@ too ... there should be no legend set without stars left", "please add 70ดด 
   wardrobe_legend_r_check.py now fails a missing R edition icon instead of skipping it.
 - **Deployed** (version `48a124ed-c4c4-4a59-8d11-3a76850b531d`, rollback 01c142dc): 10,383 files (+1: armor/rab62), check: no
   problems. Live: wardrobe_legend_r_check --url, every class's star icons 61 / 62 (the Rabbit's legend R rab62), no errors.
+- **Look-alike R trinkets out of the R set** (user, a live screenshot: "1. Rabbit, no TTO icon 2. If the red star trinket looks
+  the same as the yellow star ones (the base color scheme), don't include them in the set"): one cause: the Rabbit's R set
+  held BB's plain-looking R trinket, so not every piece was TTO's and the set tile had no logo. wardrobe_tto_legend_r.py
+  flags an R trinket with no red-star picture `"lookAlike": true` (the Mole's, Penguin's, Rabbit's; they stay pieces with
+  the red-star icon); index.html: a TTO-edition set leaves lookAlike pieces out (and empties the slot). Legend check: + the
+  70ดด set tile carries TTO's logo, per class: 61 ok; sets check errors [].

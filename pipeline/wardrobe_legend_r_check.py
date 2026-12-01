@@ -49,6 +49,7 @@ ICONS = """async () => { const d = wardrobe.debug(), url = performance.getEntrie
   const o = ic.outfits?.legend; if (o) { out.plain.push(o.icon); if (d.C.outfits.find(x => x.name === 'legend')?.editions?.R) out.red.push(o.editions?.R || 'no R icon'); }
   return out; }"""
 MENU = "() => [...document.querySelectorAll('#pmenu .pm-item')].map(b => b.dataset.a)"
+sys.stdout.reconfigure(encoding="utf-8")
 fails = []
 
 
@@ -98,7 +99,11 @@ async def main():
                 diff = float(np.abs(np.asarray(pics[0], float) - np.asarray(pics[1], float)).mean())
                 at0, at1 = wore["legend"]["at"], wore["legend R"]["at"]
                 same_place = {k: at0.get(k) == at1.get(k) for k in at1 if k in at0}
-                no_plain = all(re.match(r"^legend.*[a-z0-9]R(_[LR])?$", st[k]) for k in ("R", "L", "Head", "Back") if st.get(k))
+                no_plain = all(re.match(r"^legend.*[a-z0-9]R(_[LR])?$", st[k]) for k in ("R", "L", "Head", "Back") if st.get(k))                     and not (cls in ("mole", "penguin", "rabbit") and st.get("Back"))   # their R trinket looks plain: out of the set
+                tile = await pg.evaluate("""async () => { const d = wardrobe.debug(), i = d.C.sets.findIndex(s => s.outfit === 'legend' && s.v === 'R');
+                  await d.openPicker('set'); const b = document.querySelector(`#pkBody .pk-item[data-s='${i}']`);
+                  const r = !!b?.querySelector('img[alt=TTO]'); document.querySelector('#pkClose')?.click(); return r; }""")
+                check(tile, f"{cls:9} the 70ดด set tile carries TTO's logo")
                 icons = await pg.evaluate(ICONS)
                 check(all(i.endswith("61.webp") for i in icons["plain"]) and all(i.endswith("62.webp") for i in icons["red"])
                       and len(icons["plain"]) >= 3 and len(icons["red"]) >= 3,
