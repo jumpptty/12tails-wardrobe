@@ -4335,3 +4335,17 @@ User: "do the ToT 70ดด task" (the HANDOFF item; first ask: "please add 70ด
   wardrobe_tot_legend_check --url 73 of 74 ok (the Wolf's menu in legend T: change / gallery / view, no download; no page
   errors), the one miss the Bat's T set read 1.5 s after the click as R pieces: a probe on the live page wears
   legendWandT + legendHelmetT at 1.5 s, so a timing slip of the first class.
+
+## 2026-12-01 (home), a red star set wears only red star pieces
+
+- User (screenshot of Penguin's 48 ดด, archMage V: the plain scepter in it): "fix using wrong item in the set, how
+  widespread this is, if the set is red star, then ALL items inside it should be too". Cause (buildSets): an edition
+  piece named apart from its outfit (archScepterR / V, enchantBandR, simpleBandanaR, knifeSwordR) never joined the set
+  (only its plain piece is tied to the outfit, by the code pass), and an edition set fell back to the plain piece for a
+  slot it lacked. How widespread: 20 of 170 edition sets held a piece of another edition; 7 were edition sets of an
+  outfit's own edition (the rest are party B, its shared whistle, in 11 classes, and Cat's chinese R, whose outfit has
+  no R: left alone). Fix: an edition piece joins the set its plain piece joined; every edition the outfit has is strict
+  (as TTO's were): a slot with no piece of the edition stays empty and is taken off on equip. Changes: Penguin archMage
+  R / V scepter R / V, starSage R no starGlasses (shared, plain only), Sheep enchanter R enchantBandR, Wolf blade R
+  knifeSwordR, standard R simpleBandanaR, standard V no bandana (none exists). Checks: sets errors [], weapon slot 0
+  fails, Legend R ok. Not deployed.

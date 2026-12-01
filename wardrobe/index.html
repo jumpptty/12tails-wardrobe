@@ -1907,6 +1907,12 @@ async function buildSets() {
     const o = lone.find(o => nums("outfits", o).some(n => ns.includes(n)));
     if (o) { i.theme = o; outfitOf[o] = o; }
   }
+  // an edition piece joins the set its plain piece joined (archScepterR / V go with archScepter to archMage, which only
+  // the code pass ties it to; user 2026-12-01: a red star set wore the plain scepter)
+  for (const i of items) if (i.v && !(i.theme && outfitOf[i.theme])) {
+    const p = items.find(x => !x.v && x.kind === i.kind && x.base === i.base && x.hand === i.hand && x.num === i.num && x.theme && outfitOf[x.theme]);
+    if (p) i.theme = p.theme;
+  }
   themes = new Set(items.map(i => i.theme).filter(Boolean));
   // two-piece weapon codes: the first piece (bow, lance) in the main hand, the second (arrow, shield) in the other.
   // The game's pairs cross names (Chameleon w_chm10 = heartBow + standardArrow, w_chm61 = standardBow + legendArrow),
@@ -1918,7 +1924,10 @@ async function buildSets() {
     for (const v of ["", ...new Set(mine.map(i => i.v).filter(Boolean))]) {
       // a TTO edition of the outfit (the Legend's red star R, "ttoEditions"): only its own edition's pieces, never a plain
       // one in a slot it lacks (user 2026-12-01: the base piece "will make the set color looks inconsistent")
-      const strict = !!v && !!C.outfits.find(o => o.name === outfitOf[t])?.ttoEditions?.includes(v);
+      // So is every edition the outfit itself has (BB's red stars too, user 2026-12-01: "if the set is red star, then ALL
+      // items inside it should be too"): a slot with no piece of the edition stays empty
+      const eo = C.outfits.find(o => o.name === outfitOf[t]);
+      const strict = !!v && !!eo && (!!eo.editions?.[v] || !!eo.ttoEditions?.includes(v));
       // (a piece of the edition that looks like its plain one, "lookAlike": the Mole's, Penguin's, Rabbit's R trinket, stays out)
       const take = kind => { const c = mine.filter(i => i.kind === kind), own = c.filter(i => i.v === v && !(strict && i.lookAlike));
         return (own.length || strict ? own : c.filter(i => !i.v)).sort((a, b) => a.num - b.num); };
