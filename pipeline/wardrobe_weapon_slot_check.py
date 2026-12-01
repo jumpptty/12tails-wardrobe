@@ -34,6 +34,12 @@ def expected(cls):
     for a, b in TOT_PAIRS.items():
         if a in have and b in have and a not in pair_of and b not in first_of:
             pair_of[a], first_of[b] = b, a
+    # a plain coded pair in an edition with no code of its own (ToT's 70 ดด: legendBowT + legendArrowT, the page's
+    # weaponPairs does the same)
+    for a, b in list(pair_of.items()):
+        for e in "RTV":
+            if a + e in have and b + e in have and a + e not in pair_of and b + e not in first_of:
+                pair_of[a + e], first_of[b + e] = b + e, a + e
     out = {}
     for n in names:
         m = re.match(r"^(.*)_([LRlr])$", n)

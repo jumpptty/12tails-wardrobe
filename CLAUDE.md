@@ -60,6 +60,7 @@ folder as their sibling (`<this folder>\..\12tails-video`) and the Bible under e
   (the piece menu), `wardrobe_sets_check.py`, `wardrobe_weapon_slot_check.py` (the one weapon topic), `wardrobe_nick_check.py` (the pickers' search and the Bible's nicknames), `wardrobe_fx_check.py`, `wardrobe_outfit_alpha_check.py` (outfits opaque, as the game's
   RGB24 + Diffuse), `wardrobe_pet_check.py` (the pet on stage, its picker, camera and downloads), `wardrobe_bloompulse_check.py`,
   `wardrobe_pets_live_check.py` (the pets on a published copy: the dist folder before a deploy, the live URL after),
+  `wardrobe_tot_legend_check.py` (ToT's 70ดด, legend T; its build `wardrobe_tot_legend_r_extract.py` + `wardrobe_tot_legend_r.py`, home PC),
   `wardrobe_tto_pets_check.py` (the TTO pet picker, `wardrobe/tto_pets.html`), `wardrobe_faces_check.py` (every class's
   20 TTO faces in the face picker), `wardrobe_legend_r_check.py` (the Legend R set per class: worn, placed, different, starred icons),
   `wardrobe_tot_live_check.py` (ToT's student set on a published copy), `wardrobe_set_ribbon_check.py` (the set

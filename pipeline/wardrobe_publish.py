@@ -855,7 +855,9 @@ def publish_outfits(run, cls):
         for e, cs in (o.get("editions") or {}).items():
             # TTO's edition of a BB outfit ("ttoEditions": the Legend's red star R, wardrobe_tto_legend_r.py): a candidate
             # named <outfit><E> (legendR); released = its local textures, scrambled, and the page keeps it preview only
-            tto_ed = e in o.get("ttoEditions", ()) and run.candidate(cls, "outfits", f"{o['name']}{e}", "TTO's edition of a BB outfit",
+            # (ToT's edition, "totEditions" too: ToT's 70 ดด, legend T, wardrobe_tot_legend_r.py; the page shows ToT's logo)
+            tto_ed = e in o.get("ttoEditions", ()) and run.candidate(cls, "outfits", f"{o['name']}{e}",
+                                                                      "ToT's edition of a BB outfit" if e in o.get("totEditions", ()) else "TTO's edition of a BB outfit",
                                                                       icon=((icons.get(o["name"]) or {}).get("editions") or {}).get(e))
             for c in cs:
                 if e in o.get("ttoEditions", ()):
@@ -872,8 +874,10 @@ def publish_outfits(run, cls):
             run.drop("outfits", name, "none of its colour textures has a usable BB file")
             continue
         run.copy(f"{cls}/o_{o['name']}.bin")
-        out = {k: v for k, v in o.items() if k not in ("editions", "ttoEditions")} | {"colors": colours}
-        kept.append(out | ({"editions": editions} if editions else {}) | ({"ttoEditions": sorted(tto_eds)} if tto_eds else {}))
+        out = {k: v for k, v in o.items() if k not in ("editions", "ttoEditions", "totEditions")} | {"colors": colours}
+        tot_eds = sorted(tto_eds & set(o.get("totEditions", ())))
+        kept.append(out | ({"editions": editions} if editions else {}) | ({"ttoEditions": sorted(tto_eds)} if tto_eds else {})
+                    | ({"totEditions": tot_eds} if tot_eds else {}))
     run.write_json(f"{cls}/outfits.json", kept)
     return kept
 

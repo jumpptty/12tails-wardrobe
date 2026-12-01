@@ -1821,6 +1821,9 @@ function weaponPairs() {                     // { pairOf: first -> second, first
     for (const [a, b] of Object.entries(pairOf)) { let i = 0; while (i < a.length && a[i] === b[i]) i++;
       if (i) { const k = a.slice(i) + "|" + b.slice(i); ends.set(k, (ends.get(k) || 0) + 1); } }
     const free = n => names.has(n) && !pairOf[n] && !firstOf[n];
+    // a coded pair in another edition (legendBow + legendArrow -> legendBowT + legendArrowT: ToT's 70 ดด, no code of its own)
+    for (const [a, b] of Object.entries({ ...pairOf })) { const A = edSplit(a), B = edSplit(b);
+      if (A.v === B.v) for (const e of edLetters()) { const a2 = A.stem + e, b2 = B.stem + e; if (free(a2) && free(b2)) { pairOf[a2] = b2; firstOf[b2] = a2; } } }
     for (const n of names) for (const [k] of [...ends].sort((x, y) => y[1] - x[1])) {
       const [ea, eb] = k.split("|"), b = n.endsWith(ea) && n.slice(0, n.length - ea.length) + eb;
       if (b && b !== n && free(n) && free(b)) { pairOf[n] = b; firstOf[b] = n; break; }
@@ -1955,8 +1958,11 @@ const setPieces = s => [["outfits", s.outfit, s.v || ""], ["weapons", s.R || s.L
 // 2026-11-19: "set equipment from TTO should also carry TTO icon, if all components are TTO"); one BB piece in it: no mark
 const SET_SLOT = { outfits: "outfit", weapons: "R", accessories: "Head", trinkets: "Back" };
 // (the outfit counts as TTO's when the set wears its TTO edition: legend R, outfits.json "ttoEditions")
-const setToT = s => setPieces(s).every(([k, n]) => recOf(SET_SLOT[k], n).tot);   // the student set: ToT's logo
-const setTTO = s => setPieces(s).every(([k, n, e]) => recOf(SET_SLOT[k], n).tto || (k === "outfits" && !!recOf("outfit", n).ttoEditions?.includes(e)));
+// (ToT's edition of a BB outfit, "totEditions": ToT's 70 ดด, legend T, wardrobe_tot_legend_r.py; it is also in ttoEditions
+// for TTO's edition rules: preview only online, its own pieces only. Its mark is ToT's)
+const totEd = (n, e) => !!e && !!recOf("outfit", n).totEditions?.includes(e);
+const setToT = s => setPieces(s).every(([k, n, e]) => recOf(SET_SLOT[k], n).tot || (k === "outfits" && totEd(n, e)));   // the student set, legend T: ToT's logo
+const setTTO = s => setPieces(s).every(([k, n, e]) => recOf(SET_SLOT[k], n).tto || (k === "outfits" && !!recOf("outfit", n).ttoEditions?.includes(e) && !totEd(n, e)));
 function setNick(s) {
   return [nickOf("outfits", s.outfit, s.v || ""), nickOf("weapons", s.R || s.L), nickOf("accessories", s.Head), nickOf("trinkets", s.Back)].find(r => r?.nick);
 }
@@ -4045,7 +4051,7 @@ async function openPicker(t, opts = {}) {
           iconOf("outfits", o.name)?.icon, { dot: badge(o), fb: noIcon(o.name), title: humanize(o.name), nick: nickOf("outfits", o.name)?.nick }))
         : `<div class="pk-cell" data-slot="outfit" data-item="${o.name}" data-ed="${e}">`
           + item(`data-o="${o.name}" data-e="${e}"`, nameHTML(o.name + e), worn(o.name, e), outfitIcon(o.name, e),
-            { dot: badge(o) || !!o.ttoEditions?.includes(e), fb: noIcon(o.name), title: humanize(o.name + e), nick: nickOf("outfits", o.name, e)?.nick }) + `<span class="sk-ui"></span></div>`).join("")
+            { dot: badge(o) || (o.totEditions?.includes(e) ? "tot" : !!o.ttoEditions?.includes(e)), fb: noIcon(o.name), title: humanize(o.name + e), nick: nickOf("outfits", o.name, e)?.nick }) + `<span class="sk-ui"></span></div>`).join("")
         + (shown.length ? "" : NOT_FOUND);
       pick(b => wearOutfit(b.dataset.o, b.dataset.e));
       syncViewing();

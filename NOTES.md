@@ -4290,3 +4290,40 @@ too ... there should be no legend set without stars left", "please add 70ดด 
 - **Deployed** (version `6f18f9e1-ea54-4c0e-b651-22a2627e7c43`, rollback a845f614): from f5e0c51's archive, +1 file
   (icons/tot/student.webp), check: no problems. Live: every ToT tile in all 12 classes shows the placeholder (loaded), the
   ToT live check OK, no errors.
+
+## 2026-12-01 (home), ToT's 70ดด: the Legend red star from ToT, edition T
+
+User: "do the ToT 70ดด task" (the HANDOFF item; first ask: "please add 70ดด from ToT too together with their logos").
+- **Where ToT keeps it** (install C:\Program Files (x86)\TalesofTails\game\Data, catalog 2026-11-07): none of TTO's short
+  addresses and no Legend R outfit / helmet / weapon under `gameassets/...` (only BB's legendTrinketR). It is **set62**,
+  runtime textures named by BB's item codes (62 = the red star): `TTO/LegacyEquipmentRuntimeTextures/Armor/set62/a_<tag>62_<c>`
+  (the Wolf's: `TTO/LegacyArmorRuntimeTextures/Wolf/a_wlf62_<c>`), `.../Accessory/set62/c_<tag>62`, `.../Trinket/set62/t_<tag>62`,
+  `TTO/LegacyWeaponTextures/Set62/w_<tag>62[_arrow|_left|_right|_lance|_shield|effect]`; 107 textures, all on the plain
+  Legend's UV layouts (ToT puts them on BB's Legend models).
+- **How it differs:** every one differs from TTO's R and from plain (mean RGB 15..156 of 255): one scheme for all 12 classes,
+  dark purple / black / gold with red and cyan marks, where TTO's R is mostly red (renders: checks/tot_legend/sheet.png,
+  plain | TTO R | ToT T; flat sheets tot_assets/2026-11-07/legend_r/sheets/<cls>.png).
+- **Left out:** the Bat's trinket (t_bat62 is a particle picture of purple bat wings; the Bat has no trinket model), the
+  weapons' effect textures (w_cat62effect, w_mnk62effect, w_pgn62effect: no wardrobe piece draws them), the Mole's set61
+  (a_mol61: the plain Legend slightly retouched, mean 4.9). ToT's 62 icons are BB's pictures (reused). **ToT has no icons
+  for the student set** (its GameGui/Icons/Items has none; its only icons BB lacks are 11 weapons + t_all75 of other sets):
+  the placeholder stays.
+- New `pipeline/wardrobe_tot_legend_r_extract.py` (decrypts catalog.pack + the set62 and item-icon bundles in Python,
+  `cryptography`; key from the archive's clientkey.txt; -> git-ignored `tot_assets/<catalog date>/`),
+  `wardrobe_tot_legend_r_compare.py` (the numbers and sheets), `wardrobe_tot_legend_r.py` (the build; run after
+  wardrobe_tto_legend_r.py, idempotent). Data: legend `editions.T` (5 colours, `tex/legend<c>T.webp`), `ttoEditions` + T
+  (TTO's edition rules: preview only online, own pieces only in its set, the publish's candidate legendT), `totEditions: ["T"]`;
+  38 pieces `legend<Piece>T` (`"tot": true`, TTO's R entry with `props/tex/tot_<code>.png`), icons = the R ones (62).
+- index.html: `totEd`: an outfit edition in totEditions is ToT's (setToT counts it, setTTO not; its outfit tile gets ToT's
+  logo). **weaponPairs carries a coded pair over to every edition letter** (legendBow + legendArrow -> legendBowT +
+  legendArrowT; the Chameleon's and Whale's T sets held TTO's arrow / shield without it); the weapon-slot check the same.
+- wardrobe_tto_legend_r.py: never takes a tot piece as a plain one; stars() gives T pieces 62. wardrobe_publish.py: keeps
+  totEditions for a released edition. tto_released.json: legendT + the 38 T pieces (+ the _about line). nicknames.json
+  rerun: legend|T = 70 ดด (by its 62 icon), the R / T pieces get their Bible names now, and two shared rows follow the Bible
+  (S. FlowerBug's nick gone, Bloom Pulse added).
+- Checks: new `pipeline/wardrobe_tot_legend_check.py` 73 ok (every class: T edition, all-ToT pieces placed as plain, stage
+  differs from legend and legend R, ToT's logo on the T set / outfit tiles and TTO's on R, 62 icons); legend R 61 ok; sets
+  errors []; weapon slot 97 ok; nicknames 3813 ok; the menu check's only errors are aborted loads (emote icons, a Wolf
+  voice; files present); unit tests 157 OK. Test publish (scratch folder): check: no problems, TTO released 464 -> 514
+  (+12 legendT, +38 T pieces), legend T kept with totEditions; wardrobe_tot_legend_check --url on it: 74 ok (the Wolf's
+  menu in legend T: change / view only). Not deployed (the user decides).

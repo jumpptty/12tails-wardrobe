@@ -106,19 +106,16 @@ Still open:
 
 ## Home PC
 
-- **ToT's 70ดด, the Legend red star from ToT (user 2026-12-01: "please add 70ดด from ToT too together with their logos"):**
-  the office could not open ToT (its install is from August and packs differently; ToT's decrypt recipe is
-  `D:
-tails-assets-archive	ot-skins-2026-11-07\_tools\README.md`). Decrypt ToT's Legend R (armors / helmet / weapon / trinket
-  per class: look for ToT's own R addresses as TTO's `<cls>/armors/materials/legend<n>r` and `<cls>/<kind>/legend/<piece>r`),
-  compare with TTO's (NOTES.md "the Legend's red star R"): where ToT's differ, add them as ToT items ("tot": true, ToT's logo
-  ui/tot.webp, local + released like the student set); report to the user what differs. Also ToT's icons for the student
-  set (its tiles are letters).
 - **The Legend's red star R (2026-12-01, NOTES.md "the Legend's red star R"):** pull; nothing to rebuild. After any rerun of
   `wardrobe_data.py`, `wardrobe_icons.py` or `bb_item_codes.py`: `py -3 pipeline/wardrobe_tto_fetch.py --out tto_assets/2026-11-30
   --grep "(heroes/[a-z]+/(armors/(materials/)?[a-z]+_legend|accessories/legend|weapons/legend|trinkets/legend)|^[a-z]+/armors/materials/legend[1-5]r$)"`
   (once) and `uv run --no-project --with UnityPy --with pillow --with numpy python -I pipeline/wardrobe_tto_legend_r.py
   --assets tto_assets/2026-11-30`, or the R pieces lose their texture / code. Keep this item.
+- **ToT's 70ดด, legend T (2026-12-01, home; NOTES.md "ToT's 70ดด"):** pull; nothing to rebuild. After any rerun of
+  `wardrobe_data.py`, `wardrobe_icons.py` or `bb_item_codes.py`, after the TTO Legend R step above (home PC: the ToT
+  install): `uv run --no-project --with UnityPy --with pillow --with cryptography python -I pipeline/wardrobe_tot_legend_r_extract.py`
+  (once per ToT patch) and `uv run --no-project --with pillow --with numpy python -I pipeline/wardrobe_tot_legend_r.py`,
+  or the T edition and pieces drop out. Keep this item. Not deployed yet (the user decides).
 - **TTO's faces 33-42 (2026-11-30, NOTES.md "every class's 20 TTO faces"):** the data has 20 TTO faces per class now,
   60 of them from `pipeline/wardrobe_tto_faces.py`, not from the video folder's `tex/faces_tto`. Pull; nothing to rebuild.
   After any rerun of `wardrobe_data.py`, run `py -3 pipeline/wardrobe_tto_fetch.py --out tto_assets/2026-11-30 --grep

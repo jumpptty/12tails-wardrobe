@@ -74,8 +74,8 @@ def stars(ic, report, cls):
             own["legendTrinketR"] = own.pop("legendTrinket_R")
             report.append(f"{cls} legendTrinketR: the red-star code {own['legendTrinketR']['codes']} (its 61 code joins legendTrinket)")
         for n, v in list(own.items()):
-            if n.startswith("legend"):
-                own[n] = num(v, "62" if R_NAME.match(n) else "61")
+            if n.startswith("legend"):     # (ToT's 70 ดด, legend<Piece>T: the red star too)
+                own[n] = num(v, "62" if R_NAME.match(n) or re.match(r"^legend.*[a-z0-9]T$", n) else "61")
 
 
 def main():
@@ -139,7 +139,8 @@ def main():
             pp = os.path.join(a.data, cls, f"props_{kind}.json")
             props = json.load(open(pp, encoding="utf-8"))
             changed = False
-            for p in [x for x in props if "legend" in x["name"].lower() and not R_NAME.match(x["name"])]:
+            # (ToT's 70 ดด pieces, legend<Piece>T "tot": wardrobe_tot_legend_r.py's, run after this; never a plain piece)
+            for p in [x for x in props if "legend" in x["name"].lower() and not R_NAME.match(x["name"]) and not x.get("tot")]:
                 rname = re.sub(r"(_[LR])?$", lambda m: "R" + (m.group(1) or ""), p["name"], count=1)
                 new = json.loads(json.dumps(p))
                 swapped = []
