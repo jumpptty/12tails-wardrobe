@@ -4260,3 +4260,7 @@ too ... there should be no legend set without stars left", "please add 70ดด 
   data differently (game\TalesofTails.assets, 12TailsOnline_Data\Assets\*.tails) and ToT's decrypt recipe lives on the home
   PC (D:\12tails-assets-archive\tot-skins-2026-11-07\_tools): HANDOFF. The student set's pieces have no icons (letter
   tiles), as before; their icons are in the ToT client too.
+- **Deployed** (version `01c142dc-6641-4c1d-b699-ff98f33513e9`, rollback eeeeec5a): published from 3429211's archive: 10,294
+  -> 10,382 files, dropped outfits 17 -> 5, headpieces 26 -> 14, weapons 14 -> 0 (the student set), released 425 -> 464,
+  check: no problems. Live: new `pipeline/wardrobe_tot_live_check.py` (Cat and Whale wear Student from its set tile, the menu
+  has ToT's logo and no download) OK; wardrobe_legend_r_check --url 51 ok (stars, R sets, preview only), no errors.

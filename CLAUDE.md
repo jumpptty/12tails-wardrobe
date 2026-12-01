@@ -60,7 +60,8 @@ folder as their sibling (`<this folder>\..\12tails-video`) and the Bible under e
   RGB24 + Diffuse), `wardrobe_pet_check.py` (the pet on stage, its picker, camera and downloads), `wardrobe_bloompulse_check.py`,
   `wardrobe_pets_live_check.py` (the pets on a published copy: the dist folder before a deploy, the live URL after),
   `wardrobe_tto_pets_check.py` (the TTO pet picker, `wardrobe/tto_pets.html`), `wardrobe_faces_check.py` (every class's
-  20 TTO faces in the face picker), `wardrobe_legend_r_check.py` (the Legend R set per class: worn, placed, different), `wardrobe_set_ribbon_check.py` (the set
+  20 TTO faces in the face picker), `wardrobe_legend_r_check.py` (the Legend R set per class: worn, placed, different, starred icons),
+  `wardrobe_tot_live_check.py` (ToT's student set on a published copy), `wardrobe_set_ribbon_check.py` (the set
   ribbon's Thai text centred by eye)
   (headless Playwright, pinned `uv run --no-project --with playwright==1.65.1 python -I pipeline/<check>.py`), and an isolated Playwright context for anything else so the user's own browser window is left alone.
 - Painting a skin (a reskin / repaint, `pipeline\wardrobe_bat_robe.py` and its like): open the live view for the user
