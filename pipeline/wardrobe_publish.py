@@ -849,19 +849,29 @@ def publish_outfits(run, cls):
                 run.drop("colours", f"{name} colour {c}", why)
             else:
                 colours.append(c)
+        tto_eds = set()
         for e, cs in (o.get("editions") or {}).items():
+            # TTO's edition of a BB outfit ("ttoEditions": the Legend's red star R, wardrobe_tto_legend_r.py): a candidate
+            # named <outfit><E> (legendR); released = its local textures, scrambled, and the page keeps it preview only
+            tto_ed = e in o.get("ttoEditions", ()) and run.candidate(cls, "outfits", f"{o['name']}{e}", "TTO's edition of a BB outfit",
+                                                                      icon=((icons.get(o["name"]) or {}).get("editions") or {}).get(e))
             for c in cs:
-                why = texture(f"{o['name']}{c}{e}") if c in colours else f"its base colour {c} was dropped"
+                if e in o.get("ttoEditions", ()):
+                    why = (f"its base colour {c} was dropped" if c not in colours else None if tto_ed and run.local_copy(
+                        f"{cls}/tex/{o['name']}{c}{e}.webp", scrambled=True) else "TTO's edition, not in the released list")
+                else:
+                    why = texture(f"{o['name']}{c}{e}") if c in colours else f"its base colour {c} was dropped"
                 if why:
                     run.drop("colours", f"{name} colour {c}{e}", why)
                 else:
                     editions.setdefault(e, []).append(c)
+                    tto_eds |= {e} if e in o.get("ttoEditions", ()) else set()
         if not colours:
             run.drop("outfits", name, "none of its colour textures has a usable BB file")
             continue
         run.copy(f"{cls}/o_{o['name']}.bin")
-        out = {k: v for k, v in o.items() if k != "editions"} | {"colors": colours}
-        kept.append(out | ({"editions": editions} if editions else {}))
+        out = {k: v for k, v in o.items() if k not in ("editions", "ttoEditions")} | {"colors": colours}
+        kept.append(out | ({"editions": editions} if editions else {}) | ({"ttoEditions": sorted(tto_eds)} if tto_eds else {}))
     run.write_json(f"{cls}/outfits.json", kept)
     return kept
 

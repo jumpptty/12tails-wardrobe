@@ -4187,3 +4187,37 @@ from C:\tmp\news_art\ (art, not wardrobe data: nothing under wardrobe/ changes).
 - Used by the Bible's news `tto-faces-2026-11-30` (12tails `c426639f`, live since 2026-11-30 with the merge `69021661` into skill-cooldown-lookup), as
   `TOOL_ART.NewsTtoFaceMonkey35` (the head PNG as a 16.6 KB WebP). Its copy describes the live site: every class +10
   TTO faces (33-42) online (user: "the live copy is +10 faces for all classes").
+
+## 2026-12-01 (office), the Legend's red star R (70 ดด.)
+
+User: "check if new TTO 70 ดด. is also in the latest client", "ดด. is ดาวแดง 70 red star version", "the 70ดด means the
+legend set, but with a different color scheme (ดาวแดง version)", then "Yes, add it", "make sure they actually look
+different", "I allow these Legend_R series to be released". Built in a worktree (C:\tmp\wr-legend) and handed to the
+"Coordinated edits" session to apply (it owns the edits in this folder since 2026-11-30).
+- **Where TTO keeps it:** no `heroes/...` addresses of its own. The game loads it by short addresses: `<cls>/armors/materials/
+  legend1r..5r` (the outfit per colour) and prefabs `<cls>/{accessories,weapons,trinkets}/legend/<piece>r` (helmetr,
+  swordr, trinketr ...), whose material ("<texture>R") draws `<Cls>_legend<Piece>_R`. Already in the 11-09 client; BB has none
+  (BB's legendTrinketR prefabs use the plain texture, so the old R trinkets looked plain).
+- **The Bat:** its R outfit is a picture of its own (red / black / gold) **named like the plain one** (`Bat_legend1`..5, at
+  the legend<c>r address): found only by the address. Wand R = `Bat_legendR`, helmet R = `Bat_legendHelmetR` (red tints),
+  its trinket R prefab is empty. The 11-09 client had an ice-blue body (`legend1R`..5R, gone in 11-30) and 1024 px ice-blue
+  `Bat_legend{Wand,Helmet,Trinket}_R` no prefab uses; the user picked the 11-30 red one ("please use the new_legendr";
+  mock: checks/legend_r/bat_options.png in the worktree, A plain / B 11-30 red / C 11-09 ice).
+- **No red star in the game (left out):** the Mole's trinket (its R prefab draws the plain texture), the Penguin's and
+  Rabbit's (their `trinkets/legendtrinketr` / `legendtrinket` draw the plain one; BB's legendTrinketR there is t_pgn61 /
+  t_rab61, a second plain trinket; the R code 62 has no model).
+- New `pipeline/wardrobe_tto_legend_r.py` (docstring: commands, outputs): R outfit edition per colour (`tex/legend<c>R.webp`,
+  outfits.json `editions.R` + `ttoEditions: ["R"]`), each R piece = its plain entry with the red-star texture, `"tto": true`
+  (35 pieces; the 7 BB R trinkets get their real texture), an R piece BB's code table lacks gets its Legend R code in
+  icons.json (the Penguin's helmet: c_pgn62, or the page had no TTO placement for it and it sat too high: user). Every R
+  picture checked against its plain one (mean RGB diff > 2). Rerun after wardrobe_data.py / wardrobe_icons.py /
+  bb_item_codes.py; idempotent.
+- index.html: `ttoLocked` also locks a BB outfit while a TTO edition is worn (preview only online); the outfit picker's
+  R tile carries the TTO mark; **a TTO-edition set (legend R) takes only its own TTO pieces and empties a slot it lacks**
+  (`s.off`, equipSet takes the worn piece off; user: the base piece "will make the set color looks inconsistent").
+- wardrobe_publish.py: a released TTO edition of a BB outfit (candidate `<outfit><E>`, legendR) is published from the local
+  textures, scrambled, with `ttoEditions`. tto_released.json: legendR for all 12 + every R piece (46).
+- New `pipeline/wardrobe_legend_r_check.py`: per class the legend R set wears the R edition and R pieces, each placed as its
+  plain piece, no plain piece in the set, the stage differs from plain legend (mean > 2: Bat 4.0 .. Mole 26.6), the R tile
+  marked; `--url` a published copy: the outfit menu has no download while R is worn. 37 ok locally; sets / menu / faces
+  checks pass; publish + repo_rules tests OK. Test publish: no Legend piece dropped, TTO released 378 -> 424.

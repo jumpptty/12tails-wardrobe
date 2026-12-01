@@ -106,6 +106,11 @@ Still open:
 
 ## Home PC
 
+- **The Legend's red star R (2026-12-01, NOTES.md "the Legend's red star R"):** pull; nothing to rebuild. After any rerun of
+  `wardrobe_data.py`, `wardrobe_icons.py` or `bb_item_codes.py`: `py -3 pipeline/wardrobe_tto_fetch.py --out tto_assets/2026-11-30
+  --grep "(heroes/[a-z]+/(armors/(materials/)?[a-z]+_legend|accessories/legend|weapons/legend|trinkets/legend)|^[a-z]+/armors/materials/legend[1-5]r$)"`
+  (once) and `uv run --no-project --with UnityPy --with pillow --with numpy python -I pipeline/wardrobe_tto_legend_r.py
+  --assets tto_assets/2026-11-30`, or the R pieces lose their texture / code. Keep this item.
 - **TTO's faces 33-42 (2026-11-30, NOTES.md "every class's 20 TTO faces"):** the data has 20 TTO faces per class now,
   60 of them from `pipeline/wardrobe_tto_faces.py`, not from the video folder's `tex/faces_tto`. Pull; nothing to rebuild.
   After any rerun of `wardrobe_data.py`, run `py -3 pipeline/wardrobe_tto_fetch.py --out tto_assets/2026-11-30 --grep

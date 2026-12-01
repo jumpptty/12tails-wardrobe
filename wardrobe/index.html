@@ -1878,7 +1878,7 @@ async function buildSets() {
     for (const p of lists[ki]) {
       if (seen.has(p.name)) continue;
       seen.add(p.name);
-      const it = { name: p.name, kind, ...parseItem(p.name, kind) };
+      const it = { name: p.name, kind, tto: !!p.tto, ...parseItem(p.name, kind) };
       const o = outfits.filter(o => it.base === o || (it.base.startsWith(o) && /[A-Z]/.test(it.base[o.length]))).sort((a, b) => b.length - a.length)[0];
       it.theme = o || dropWord(it.base);
       items.push(it);
@@ -1913,8 +1913,12 @@ async function buildSets() {
   for (const t of themes) {
     const mine = items.filter(i => i.theme === t);
     for (const v of ["", ...new Set(mine.map(i => i.v).filter(Boolean))]) {
-      const take = kind => { const c = mine.filter(i => i.kind === kind), own = c.filter(i => i.v === v);
-        return (own.length ? own : c.filter(i => !i.v)).sort((a, b) => a.num - b.num); };
+      // a TTO edition of the outfit (the Legend's red star R, "ttoEditions"): only its own TTO pieces, never a plain one in
+      // a slot it lacks (user 2026-12-01: the base piece "will make the set color looks inconsistent"; the Mole's trinket,
+      // and the Penguin's / Rabbit's BB legendTrinketR, t_pgn61, a second plain one)
+      const strict = !!v && !!C.outfits.find(o => o.name === outfitOf[t])?.ttoEditions?.includes(v);
+      const take = kind => { const c = mine.filter(i => i.kind === kind), own = c.filter(i => i.v === v && (!strict || i.tto));
+        return (own.length || strict ? own : c.filter(i => !i.v)).sort((a, b) => a.num - b.num); };
       const s = { theme: t, v, outfit: outfitOf[t] || null, R: null, L: null,
                   Head: take("accessories")[0]?.name || null, Back: take("trinkets")[0]?.name || null };
       const w = take("weapons"), handed = w.filter(i => i.hand);
@@ -1925,6 +1929,8 @@ async function buildSets() {
         else { s.R = w[0].name; s.L = dualSame ? w[0].name : null; }
       }
       if (v && !mine.some(i => i.v === v && [s.R, s.L, s.Head, s.Back].includes(i.name))) continue;
+      // the slots a TTO edition set leaves empty although the theme has a piece there: equipSet takes the worn one off
+      if (strict) s.off = [["accessories", "Head"], ["trinkets", "Back"]].filter(([k, slot]) => !s[slot] && mine.some(i => i.kind === k)).map(p => p[1]);
       s.pieces = [s.outfit, s.R || s.L, s.Head, s.Back].filter(Boolean).length;   // the second hand is the same weapon
       s.label = t + (v ? " " + v : "");
       if (s.pieces < 2) continue;
@@ -1967,7 +1973,8 @@ async function setEdition(e) {             // one tracked() step: the outfit and
   for (const k of ["R", "L", "Head", "Back"]) { const n = C.state[k], v = n && variantIn(k, n, e); if (v && v !== n) await setProp(k, v); }
 }
 const setWorn = s => (!s.outfit || (C.state.outfit === s.outfit && (C.state.edition || "") === setEd(s)))
-  && ["R", "L", "Head", "Back"].every(k => !s[k] || C.state[k] === s[k]);
+  && ["R", "L", "Head", "Back"].every(k => !s[k] || C.state[k] === s[k])
+  && (s.off || []).every(k => (C.state[k] || null) === (k === "Head" ? BASE_HEAD[C.cls] || null : null));
 // an outfit's icon in an edition (icons.json "editions", from BB's code table: bb_item_codes.py)
 const outfitIcon = (name, ed) => { const ic = iconOf("outfits", name); return (ed && ic?.editions?.[ed]) || ic?.icon; };
 // the outfit's picture in the edition the set really puts on (F6: Wolf's legend has no R outfit, so "legend R" shows the
@@ -1995,6 +2002,7 @@ async function equipSet(s) {
   if (s.outfit && s.outfit !== C.state.outfit) await setOutfit(s.outfit, C.state.color, s.v);
   else if (s.outfit && (C.state.edition || "") !== setEd(s)) await setColorOrFace(null, null, setEd(s));   // R / V recolour
   for (const k of ["R", "L", "Head", "Back"]) if (s[k] && C.state[k] !== s[k]) await setProp(k, s[k]);
+  for (const k of s.off || []) if ((C.state[k] || null) !== (k === "Head" ? BASE_HEAD[C.cls] || null : null)) await setProp(k, null);
   toast("ใส่เซ็ต " + setName(s) + " แล้ว");
 }
 
@@ -3018,7 +3026,9 @@ const TTO_LOCK = new URLSearchParams(location.search).has("ttolock");
 // (a pet whose file is not in yet: its index row, which says TTO's or not too)
 const recOf = (slot, item) => (slot === "outfit" ? C.outfits.find(x => x.name === item) : (C.propLists[kindOf(slot)] || []).find(x => x.name === item))
   || (slot === "Pet" && PET_ROW[item]) || {};
-const ttoLocked = (slot, item) => TTO_LOCK && !!recOf(slot, item).tto;
+// a BB outfit's TTO edition (outfits.json "ttoEditions", the Legend's red star R: wardrobe_tto_legend_r.py) is TTO's while worn
+const ttoLocked = (slot, item) => TTO_LOCK && (!!recOf(slot, item).tto
+  || (slot === "outfit" && C.state.outfit === item && !!recOf(slot, item).ttoEditions?.includes(C.state.edition)));
 // community skins: the send dialog's Turnstile site key (public by design); empty = no send action (the local copy; the
 // publish writes it from wardrobe/community_config.json "turnstile_site_key"; locally ?submitkey=<key> tries the dialog, e.g.
 // Cloudflare's always-pass test key 1x00000000000000000000AA)
@@ -4031,7 +4041,7 @@ async function openPicker(t, opts = {}) {
           iconOf("outfits", o.name)?.icon, { dot: badge(o), fb: noIcon(o.name), title: humanize(o.name), nick: nickOf("outfits", o.name)?.nick }))
         : `<div class="pk-cell" data-slot="outfit" data-item="${o.name}" data-ed="${e}">`
           + item(`data-o="${o.name}" data-e="${e}"`, nameHTML(o.name + e), worn(o.name, e), outfitIcon(o.name, e),
-            { dot: badge(o), fb: noIcon(o.name), title: humanize(o.name + e), nick: nickOf("outfits", o.name, e)?.nick }) + `<span class="sk-ui"></span></div>`).join("")
+            { dot: badge(o) || !!o.ttoEditions?.includes(e), fb: noIcon(o.name), title: humanize(o.name + e), nick: nickOf("outfits", o.name, e)?.nick }) + `<span class="sk-ui"></span></div>`).join("")
         + (shown.length ? "" : NOT_FOUND);
       pick(b => wearOutfit(b.dataset.o, b.dataset.e));
       syncViewing();
