@@ -47,6 +47,7 @@ folder as their sibling (`<this folder>\..\12tails-video`) and the Bible under e
   from the Bible's class guide, rerun when the Bible's nicknames change; `wardrobe_pets.py`: the pets, `wardrobe_tto_trinkets.py`:
   Bloom Pulse, `wardrobe_tto_faces.py`: TTO's own faces from a decrypted client, rerun after `wardrobe_data.py`,
   `wardrobe_tto_legend_r.py`: the Legend's red star R (70 ดด.), rerun after `wardrobe_data.py` / `wardrobe_icons.py`,
+  `wardrobe_tot_icons.py`: the ToT Student placeholder icon, rerun after `wardrobe_icons.py`,
   `wardrobe_tto_fetch.py`: decrypts TTO's bundles from the live install; the pet and trinket builds read a decrypted
   TTO client, NOTES.md "pets: built"); each docstring has its exact command line.
   Icons are 2x upscales (user 2026-11-13): after a build that adds icons, `py -3.10 pipeline\wardrobe_icons_upscale.py`

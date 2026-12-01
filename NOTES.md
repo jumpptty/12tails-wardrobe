@@ -4281,3 +4281,9 @@ too ... there should be no legend set without stars left", "please add 70ดด 
   70ดด set tile carries TTO's logo, per class: 61 ok; sets check errors [].
 - **Deployed** (version `a845f614-7b20-46c9-8a7c-22c2306e0f97`, rollback 48a124ed): from 4acf823's archive, check: no problems.
   Live: legend check --url, every 70ดด set tile has TTO's logo, the Mole / Penguin / Rabbit R sets without a trinket.
+- **ToT Student placeholder icon** (user: "use this as placeholder for ToT student sets for all 12 classes", "and individual
+  pieces to"; the picture pasted in chat, saved by the app as images/4.png, 512 px with its transparency flattened to black):
+  new `pipeline/wardrobe_tot_icons.py` keys out the outer black, writes `icons/tot/student.webp` (128 px) and points every
+  ToT piece without an icon at it (38: outfit, hat, weapon(s) x 12). Checked: the set tile and every Student tile in the
+  outfit / hat / weapon pickers, all 12 classes. Rerun after wardrobe_icons.py / bb_item_codes.py. (Reading the clipboard
+  with PowerShell works, Clipboard.GetImage(): it held another screenshot at the time, deleted unused.)
