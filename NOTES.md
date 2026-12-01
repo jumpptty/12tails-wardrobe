@@ -4264,3 +4264,10 @@ too ... there should be no legend set without stars left", "please add 70ดด 
   -> 10,382 files, dropped outfits 17 -> 5, headpieces 26 -> 14, weapons 14 -> 0 (the student set), released 425 -> 464,
   check: no problems. Live: new `pipeline/wardrobe_tot_live_check.py` (Cat and Whale wear Student from its set tile, the menu
   has ToT's logo and no download) OK; wardrobe_legend_r_check --url 51 ok (stars, R sets, preview only), no errors.
+- **The Rabbit's 70ดด outfit icon online** (user, a live screenshot: "rabbit is still bugged (yellow star), fix and check how
+  widespread this is"): the publish takes every icon again from the BB rip and drops one BB lacks; BB's rip has no
+  armor/rab62.png, so online the Rabbit's legend R had no edition icon and the set tile fell back to the yellow one (locally
+  fine: the checks ran on the local copy). publish_icons: a released TTO edition (`ttoEditions`) may keep its local icon,
+  and ToT items count as TTO's for icons. How widespread: published vs local icons.json now differ in **one** entry, not a
+  Legend one: the Bat's Queen outfit has no icon online (BB's rip lacks armor/bat38.png; BB item, so the rule stands).
+  wardrobe_legend_r_check.py now fails a missing R edition icon instead of skipping it.

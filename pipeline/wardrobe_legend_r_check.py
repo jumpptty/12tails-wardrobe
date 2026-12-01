@@ -46,7 +46,7 @@ ICONS = """async () => { const d = wardrobe.debug(), url = performance.getEntrie
   for (const k of ['accessories', 'weapons', 'trinkets'])
     for (const p of d.C.propLists[k] || []) { if (!/^legend/.test(p.name)) continue; const v = ic[k]?.[p.name] || ic[k]?.[p.name.replace(/_[LR]$/, '')];
       if (v?.icon) out[/[a-z0-9]R(_[LR])?$/.test(p.name) ? 'red' : 'plain'].push(v.icon); }
-  const o = ic.outfits?.legend; if (o) { out.plain.push(o.icon); if (o.editions?.R) out.red.push(o.editions.R); }
+  const o = ic.outfits?.legend; if (o) { out.plain.push(o.icon); if (d.C.outfits.find(x => x.name === 'legend')?.editions?.R) out.red.push(o.editions?.R || 'no R icon'); }
   return out; }"""
 MENU = "() => [...document.querySelectorAll('#pmenu .pm-item')].map(b => b.dataset.a)"
 fails = []

@@ -1064,12 +1064,14 @@ def publish_icons(run, outfits, props):
     table by lower-case name); every picture from the BB rip, a missing one becomes "no icon" (the codes stay: they
     pick TTO's placement entry)."""
     names = {cls: {"outfits": {o["name"] for o in os_}} for cls, os_ in outfits.items()}
-    tto = {cls: {"outfits": {o["name"] for o in os_ if o.get("tto")}} for cls, os_ in outfits.items()}
+    tto = {cls: {"outfits": {o["name"] for o in os_ if o.get("tto") or o.get("tot")}} for cls, os_ in outfits.items()}
+    # a released TTO edition of a BB outfit (the Legend's red star R): its icon may be TTO's own (BB's rip lacks armor/rab62)
+    ted = {cls: {o["name"]: set(o.get("ttoEditions", ())) for o in os_} for cls, os_ in outfits.items()}
     shared, shared_tto = {}, {}
     for (cls, kind), ps in props.items():
         mine = {p["name"] for p in ps} | {strip_hand(p["name"]) for p in ps}
         names.setdefault(cls, {}).setdefault(kind, set()).update(mine)
-        tto.setdefault(cls, {}).setdefault(kind, set()).update(n for p in ps if p.get("tto") for n in (p["name"], strip_hand(p["name"])))
+        tto.setdefault(cls, {}).setdefault(kind, set()).update(n for p in ps if p.get("tto") or p.get("tot") for n in (p["name"], strip_hand(p["name"])))
         shared.setdefault(kind, set()).update(p["name"].lower() for p in ps)
         shared_tto.setdefault(kind, set()).update(p["name"].lower() for p in ps if p.get("tto"))
     out = {}
@@ -1084,7 +1086,8 @@ def publish_icons(run, outfits, props):
                 local = name in (shared_tto.get(slot, set()) if cls == "all" else tto.get(cls, {}).get(slot, set()))
                 e = dict(e, icon=run.icon(e.get("icon"), local_ok=local))
                 if e.get("editions"):
-                    e["editions"] = {k: v for k, v in ((k, run.icon(v, local_ok=local)) for k, v in e["editions"].items()) if v}
+                    own = ted.get(cls, {}).get(name, set()) if slot == "outfits" else set()
+                    e["editions"] = {k: v for k, v in ((k, run.icon(v, local_ok=local or k in own)) for k, v in e["editions"].items()) if v}
                 out[cls][slot][name] = e
     run.write_json("icons.json", out)
     return out
